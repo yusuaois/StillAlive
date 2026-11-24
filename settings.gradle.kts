@@ -21,5 +21,6 @@ rootProject.name = "StillAlive"
 
 
 include(":core:model")
+include(":core:common")
 
 
