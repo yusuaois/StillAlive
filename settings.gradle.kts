@@ -25,5 +25,6 @@ include(":core:common")
 include(":core:plugin-api")
 include(":core:ml")
 include(":core:sensing")
+include(":core:datahub")
 
 
