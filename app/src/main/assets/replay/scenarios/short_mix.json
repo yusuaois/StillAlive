@@ -1,0 +1,22 @@
+{
+ "id": "short_mix",
+ "name": {"en": "Short mix", "de": "Kurzer Mix", "zh": "短时混合"},
+ "description": {
+  "en": "Every activity class within ten minutes - for debugging recognition and smoothing.",
+  "de": "Alle Aktivitätsklassen in zehn Minuten - zum Debuggen von Erkennung und Glättung.",
+  "zh": "十分钟内包含所有活动类别——用于调试识别和平滑。"
+ },
+ "start": "10:00",
+ "subjects": [13],
+ "seed": 4,
+ "steps": [
+  {"activity": "WALKING", "minutes": 1.5},
+  {"activity": "STANDING", "minutes": 1},
+  {"activity": "SITTING", "minutes": 2},
+  {"activity": "LYING", "minutes": 1.5},
+  {"activity": "WALKING_UPSTAIRS", "minutes": 1},
+  {"activity": "WALKING_DOWNSTAIRS", "minutes": 1},
+  {"activity": "STANDING", "minutes": 1},
+  {"activity": "SITTING", "minutes": 1}
+ ]
+}

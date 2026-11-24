@@ -1,0 +1,108 @@
+{
+ "id": "incident_day",
+ "name": {
+  "en": "Incident day",
+  "de": "Notfalltag",
+  "zh": "事故日"
+ },
+ "description": {
+  "en": "The office day until 14:00, then lying still for 5 hours: no sign of activity – the safety check asks, raises the alarm and notifies the contact.",
+  "de": "Der Bürotag bis 14:00, dann 5 Stunden regungslos liegen: kein Lebenszeichen – der Sicherheitscheck fragt nach, alarmiert und benachrichtigt den Kontakt.",
+  "zh": "14:00 之前同办公日，之后静止躺了 5 小时：没有活动迹象——安全确认先询问，然后报警，最后通知联系人。"
+ },
+ "start": "08:30",
+ "subjects": [
+  4
+ ],
+ "seed": 1,
+ "steps": [
+  {
+   "activity": "WALKING",
+   "minutes": 12,
+   "note": "commute"
+  },
+  {
+   "activity": "STANDING",
+   "minutes": 3,
+   "note": "waiting at the crossing"
+  },
+  {
+   "activity": "WALKING_UPSTAIRS",
+   "minutes": 2,
+   "note": "to the office"
+  },
+  {
+   "activity": "SITTING",
+   "minutes": 63,
+   "note": "focus work"
+  },
+  {
+   "activity": "WALKING",
+   "minutes": 5,
+   "note": "break"
+  },
+  {
+   "activity": "STANDING",
+   "minutes": 5,
+   "note": "coffee"
+  },
+  {
+   "activity": "SITTING",
+   "minutes": 55,
+   "note": "meeting"
+  },
+  {
+   "activity": "WALKING",
+   "minutes": 2
+  },
+  {
+   "activity": "SITTING",
+   "minutes": 31.5,
+   "note": "desk work"
+  },
+  {
+   "activity": "STANDING",
+   "minutes": 0.5,
+   "note": "short stand, shorter than a break"
+  },
+  {
+   "activity": "SITTING",
+   "minutes": 31,
+   "note": "desk work"
+  },
+  {
+   "activity": "WALKING_DOWNSTAIRS",
+   "minutes": 2,
+   "note": "to lunch"
+  },
+  {
+   "activity": "WALKING",
+   "minutes": 6
+  },
+  {
+   "activity": "SITTING",
+   "minutes": 30,
+   "note": "lunch"
+  },
+  {
+   "activity": "WALKING",
+   "minutes": 12,
+   "note": "walk back"
+  },
+  {
+   "activity": "SITTING",
+   "minutes": 68,
+   "note": "afternoon work"
+  },
+  {
+   "activity": "WALKING",
+   "minutes": 2,
+   "note": "last steps at 13:58-14:00"
+  },
+  {
+   "activity": "LYING",
+   "minutes": 300,
+   "note": "from 14:00 no sign of life: lying still, phone in the pocket"
+  }
+ ]
+}

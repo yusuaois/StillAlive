@@ -1,0 +1,40 @@
+{
+ "id": "office_day",
+ "name": {"en": "Office day", "de": "Bürotag", "zh": "办公日"},
+ "description": {
+  "en": "08:30-18:30: commute, long sitting blocks with breaks, lunch, a 30 s stand that is not a break, rest at home.",
+  "de": "08:30-18:30: Arbeitsweg, lange Sitzphasen mit Pausen, Mittagessen, 30 s Stehen ohne echte Pause, Erholung zu Hause.",
+  "zh": "08:30–18:30：通勤、带休息的长时间久坐、午餐、一次不算休息的 30 秒站立、在家休息。"
+ },
+ "start": "08:30",
+ "subjects": [4],
+ "seed": 1,
+ "steps": [
+  {"activity": "WALKING", "minutes": 12, "note": "commute"},
+  {"activity": "STANDING", "minutes": 3, "note": "waiting at the crossing"},
+  {"activity": "WALKING_UPSTAIRS", "minutes": 2, "note": "to the office"},
+  {"activity": "SITTING", "minutes": 63, "note": "focus work"},
+  {"activity": "WALKING", "minutes": 5, "note": "break"},
+  {"activity": "STANDING", "minutes": 5, "note": "coffee"},
+  {"activity": "SITTING", "minutes": 55, "note": "meeting"},
+  {"activity": "WALKING", "minutes": 2},
+  {"activity": "SITTING", "minutes": 31.5, "note": "desk work"},
+  {"activity": "STANDING", "minutes": 0.5, "note": "short stand, shorter than a break"},
+  {"activity": "SITTING", "minutes": 31, "note": "desk work"},
+  {"activity": "WALKING_DOWNSTAIRS", "minutes": 2, "note": "to lunch"},
+  {"activity": "WALKING", "minutes": 6},
+  {"activity": "SITTING", "minutes": 30, "note": "lunch"},
+  {"activity": "WALKING", "minutes": 12, "note": "walk back"},
+  {"activity": "SITTING", "minutes": 85, "note": "afternoon work"},
+  {"activity": "WALKING", "minutes": 5},
+  {"activity": "SITTING", "minutes": 48},
+  {"activity": "STANDING", "minutes": 5},
+  {"activity": "SITTING", "minutes": 77},
+  {"activity": "WALKING", "minutes": 5},
+  {"activity": "SITTING", "minutes": 55},
+  {"activity": "WALKING", "minutes": 15, "note": "commute home"},
+  {"activity": "WALKING_UPSTAIRS", "minutes": 2},
+  {"activity": "STANDING", "minutes": 13, "note": "cooking"},
+  {"activity": "LYING", "minutes": 30, "note": "rest"}
+ ]
+}

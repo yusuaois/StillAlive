@@ -1,0 +1,17 @@
+{
+ "id": "sedentary_stress",
+ "name": {"en": "Sedentary stress test", "de": "Sitz-Stresstest", "zh": "久坐压力测试"},
+ "description": {
+  "en": "120 minutes of uninterrupted sitting: first reminder, repeats, rate limits.",
+  "de": "120 Minuten ununterbrochenes Sitzen: erste Erinnerung, Wiederholungen, Begrenzungen.",
+  "zh": "连续坐 120 分钟：首次提醒、重复提醒、频率上限。"
+ },
+ "start": "09:00",
+ "subjects": [18],
+ "seed": 2,
+ "steps": [
+  {"activity": "WALKING", "minutes": 2},
+  {"activity": "SITTING", "minutes": 120},
+  {"activity": "WALKING", "minutes": 5}
+ ]
+}

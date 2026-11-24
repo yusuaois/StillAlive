@@ -1,0 +1,2356 @@
+{
+ "format": "stillalive.replay/1",
+ "source": "UCI HAR Dataset v1.0, test split (9 subjects), stitched from 50%-overlap windows",
+ "license": "UCI HAR Dataset (Reyes-Ortiz et al., 2013, doi:10.24432/C54S4K), CC BY 4.0",
+ "sampleRateHz": 50,
+ "encoding": "int16le-interleaved",
+ "file": "samples.bin",
+ "frames": 205056,
+ "channels": [
+  {
+   "name": "acc_x",
+   "unit": "m/s2",
+   "scale": 0.001
+  },
+  {
+   "name": "acc_y",
+   "unit": "m/s2",
+   "scale": 0.001
+  },
+  {
+   "name": "acc_z",
+   "unit": "m/s2",
+   "scale": 0.001
+  },
+  {
+   "name": "gyro_x",
+   "unit": "rad/s",
+   "scale": 0.00025
+  },
+  {
+   "name": "gyro_y",
+   "unit": "rad/s",
+   "scale": 0.00025
+  },
+  {
+   "name": "gyro_z",
+   "unit": "rad/s",
+   "scale": 0.00025
+  }
+ ],
+ "segments": [
+  {
+   "id": 0,
+   "subject": 2,
+   "activity": "STANDING",
+   "offset": 0,
+   "length": 1088,
+   "firstWindow": 0,
+   "windows": 16
+  },
+  {
+   "id": 1,
+   "subject": 2,
+   "activity": "STANDING",
+   "offset": 1088,
+   "length": 1024,
+   "firstWindow": 16,
+   "windows": 15
+  },
+  {
+   "id": 2,
+   "subject": 2,
+   "activity": "SITTING",
+   "offset": 2112,
+   "length": 896,
+   "firstWindow": 31,
+   "windows": 13
+  },
+  {
+   "id": 3,
+   "subject": 2,
+   "activity": "SITTING",
+   "offset": 3008,
+   "length": 768,
+   "firstWindow": 44,
+   "windows": 11
+  },
+  {
+   "id": 4,
+   "subject": 2,
+   "activity": "LYING",
+   "offset": 3776,
+   "length": 768,
+   "firstWindow": 55,
+   "windows": 11
+  },
+  {
+   "id": 5,
+   "subject": 2,
+   "activity": "LYING",
+   "offset": 4544,
+   "length": 896,
+   "firstWindow": 66,
+   "windows": 13
+  },
+  {
+   "id": 6,
+   "subject": 2,
+   "activity": "WALKING",
+   "offset": 5440,
+   "length": 1024,
+   "firstWindow": 79,
+   "windows": 15
+  },
+  {
+   "id": 7,
+   "subject": 2,
+   "activity": "WALKING",
+   "offset": 6464,
+   "length": 1024,
+   "firstWindow": 94,
+   "windows": 15
+  },
+  {
+   "id": 8,
+   "subject": 2,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 7488,
+   "length": 640,
+   "firstWindow": 109,
+   "windows": 9
+  },
+  {
+   "id": 9,
+   "subject": 2,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 8128,
+   "length": 576,
+   "firstWindow": 118,
+   "windows": 8
+  },
+  {
+   "id": 10,
+   "subject": 2,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 8704,
+   "length": 512,
+   "firstWindow": 126,
+   "windows": 7
+  },
+  {
+   "id": 11,
+   "subject": 2,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 9216,
+   "length": 640,
+   "firstWindow": 133,
+   "windows": 9
+  },
+  {
+   "id": 12,
+   "subject": 2,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 9856,
+   "length": 576,
+   "firstWindow": 142,
+   "windows": 8
+  },
+  {
+   "id": 13,
+   "subject": 2,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 10432,
+   "length": 576,
+   "firstWindow": 150,
+   "windows": 8
+  },
+  {
+   "id": 14,
+   "subject": 2,
+   "activity": "STANDING",
+   "offset": 11008,
+   "length": 768,
+   "firstWindow": 158,
+   "windows": 11
+  },
+  {
+   "id": 15,
+   "subject": 2,
+   "activity": "STANDING",
+   "offset": 11776,
+   "length": 832,
+   "firstWindow": 169,
+   "windows": 12
+  },
+  {
+   "id": 16,
+   "subject": 2,
+   "activity": "SITTING",
+   "offset": 12608,
+   "length": 768,
+   "firstWindow": 181,
+   "windows": 11
+  },
+  {
+   "id": 17,
+   "subject": 2,
+   "activity": "SITTING",
+   "offset": 13376,
+   "length": 768,
+   "firstWindow": 192,
+   "windows": 11
+  },
+  {
+   "id": 18,
+   "subject": 2,
+   "activity": "LYING",
+   "offset": 14144,
+   "length": 768,
+   "firstWindow": 203,
+   "windows": 11
+  },
+  {
+   "id": 19,
+   "subject": 2,
+   "activity": "LYING",
+   "offset": 14912,
+   "length": 896,
+   "firstWindow": 214,
+   "windows": 13
+  },
+  {
+   "id": 20,
+   "subject": 2,
+   "activity": "WALKING",
+   "offset": 15808,
+   "length": 1024,
+   "firstWindow": 227,
+   "windows": 15
+  },
+  {
+   "id": 21,
+   "subject": 2,
+   "activity": "WALKING",
+   "offset": 16832,
+   "length": 960,
+   "firstWindow": 242,
+   "windows": 14
+  },
+  {
+   "id": 22,
+   "subject": 2,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 17792,
+   "length": 576,
+   "firstWindow": 256,
+   "windows": 8
+  },
+  {
+   "id": 23,
+   "subject": 2,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 18368,
+   "length": 512,
+   "firstWindow": 264,
+   "windows": 7
+  },
+  {
+   "id": 24,
+   "subject": 2,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 18880,
+   "length": 576,
+   "firstWindow": 271,
+   "windows": 8
+  },
+  {
+   "id": 25,
+   "subject": 2,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 19456,
+   "length": 576,
+   "firstWindow": 279,
+   "windows": 8
+  },
+  {
+   "id": 26,
+   "subject": 2,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 20032,
+   "length": 576,
+   "firstWindow": 287,
+   "windows": 8
+  },
+  {
+   "id": 27,
+   "subject": 2,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 20608,
+   "length": 512,
+   "firstWindow": 295,
+   "windows": 7
+  },
+  {
+   "id": 28,
+   "subject": 4,
+   "activity": "STANDING",
+   "offset": 21120,
+   "length": 1088,
+   "firstWindow": 302,
+   "windows": 16
+  },
+  {
+   "id": 29,
+   "subject": 4,
+   "activity": "STANDING",
+   "offset": 22208,
+   "length": 832,
+   "firstWindow": 318,
+   "windows": 12
+  },
+  {
+   "id": 30,
+   "subject": 4,
+   "activity": "SITTING",
+   "offset": 23040,
+   "length": 832,
+   "firstWindow": 330,
+   "windows": 12
+  },
+  {
+   "id": 31,
+   "subject": 4,
+   "activity": "SITTING",
+   "offset": 23872,
+   "length": 832,
+   "firstWindow": 342,
+   "windows": 12
+  },
+  {
+   "id": 32,
+   "subject": 4,
+   "activity": "LYING",
+   "offset": 24704,
+   "length": 1088,
+   "firstWindow": 354,
+   "windows": 16
+  },
+  {
+   "id": 33,
+   "subject": 4,
+   "activity": "LYING",
+   "offset": 25792,
+   "length": 960,
+   "firstWindow": 370,
+   "windows": 14
+  },
+  {
+   "id": 34,
+   "subject": 4,
+   "activity": "WALKING",
+   "offset": 26752,
+   "length": 1088,
+   "firstWindow": 384,
+   "windows": 16
+  },
+  {
+   "id": 35,
+   "subject": 4,
+   "activity": "WALKING",
+   "offset": 27840,
+   "length": 1024,
+   "firstWindow": 400,
+   "windows": 15
+  },
+  {
+   "id": 36,
+   "subject": 4,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 28864,
+   "length": 256,
+   "firstWindow": 415,
+   "windows": 3
+  },
+  {
+   "id": 37,
+   "subject": 4,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 29120,
+   "length": 192,
+   "firstWindow": 418,
+   "windows": 2
+  },
+  {
+   "id": 38,
+   "subject": 4,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 29312,
+   "length": 704,
+   "firstWindow": 420,
+   "windows": 10
+  },
+  {
+   "id": 39,
+   "subject": 4,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 30016,
+   "length": 576,
+   "firstWindow": 430,
+   "windows": 8
+  },
+  {
+   "id": 40,
+   "subject": 4,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 30592,
+   "length": 768,
+   "firstWindow": 438,
+   "windows": 11
+  },
+  {
+   "id": 41,
+   "subject": 4,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 31360,
+   "length": 640,
+   "firstWindow": 449,
+   "windows": 9
+  },
+  {
+   "id": 42,
+   "subject": 4,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 32000,
+   "length": 576,
+   "firstWindow": 458,
+   "windows": 8
+  },
+  {
+   "id": 43,
+   "subject": 4,
+   "activity": "STANDING",
+   "offset": 32576,
+   "length": 1088,
+   "firstWindow": 466,
+   "windows": 16
+  },
+  {
+   "id": 44,
+   "subject": 4,
+   "activity": "STANDING",
+   "offset": 33664,
+   "length": 832,
+   "firstWindow": 482,
+   "windows": 12
+  },
+  {
+   "id": 45,
+   "subject": 4,
+   "activity": "SITTING",
+   "offset": 34496,
+   "length": 960,
+   "firstWindow": 494,
+   "windows": 14
+  },
+  {
+   "id": 46,
+   "subject": 4,
+   "activity": "SITTING",
+   "offset": 35456,
+   "length": 832,
+   "firstWindow": 508,
+   "windows": 12
+  },
+  {
+   "id": 47,
+   "subject": 4,
+   "activity": "LYING",
+   "offset": 36288,
+   "length": 832,
+   "firstWindow": 520,
+   "windows": 12
+  },
+  {
+   "id": 48,
+   "subject": 4,
+   "activity": "LYING",
+   "offset": 37120,
+   "length": 832,
+   "firstWindow": 532,
+   "windows": 12
+  },
+  {
+   "id": 49,
+   "subject": 4,
+   "activity": "WALKING",
+   "offset": 37952,
+   "length": 1024,
+   "firstWindow": 544,
+   "windows": 15
+  },
+  {
+   "id": 50,
+   "subject": 4,
+   "activity": "WALKING",
+   "offset": 38976,
+   "length": 960,
+   "firstWindow": 559,
+   "windows": 14
+  },
+  {
+   "id": 51,
+   "subject": 4,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 39936,
+   "length": 576,
+   "firstWindow": 573,
+   "windows": 8
+  },
+  {
+   "id": 52,
+   "subject": 4,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 40512,
+   "length": 512,
+   "firstWindow": 581,
+   "windows": 7
+  },
+  {
+   "id": 53,
+   "subject": 4,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 41024,
+   "length": 512,
+   "firstWindow": 588,
+   "windows": 7
+  },
+  {
+   "id": 54,
+   "subject": 4,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 41536,
+   "length": 576,
+   "firstWindow": 595,
+   "windows": 8
+  },
+  {
+   "id": 55,
+   "subject": 4,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 42112,
+   "length": 576,
+   "firstWindow": 603,
+   "windows": 8
+  },
+  {
+   "id": 56,
+   "subject": 4,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 42688,
+   "length": 576,
+   "firstWindow": 611,
+   "windows": 8
+  },
+  {
+   "id": 57,
+   "subject": 9,
+   "activity": "STANDING",
+   "offset": 43264,
+   "length": 704,
+   "firstWindow": 619,
+   "windows": 10
+  },
+  {
+   "id": 58,
+   "subject": 9,
+   "activity": "STANDING",
+   "offset": 43968,
+   "length": 832,
+   "firstWindow": 629,
+   "windows": 12
+  },
+  {
+   "id": 59,
+   "subject": 9,
+   "activity": "SITTING",
+   "offset": 44800,
+   "length": 768,
+   "firstWindow": 641,
+   "windows": 11
+  },
+  {
+   "id": 60,
+   "subject": 9,
+   "activity": "SITTING",
+   "offset": 45568,
+   "length": 960,
+   "firstWindow": 652,
+   "windows": 14
+  },
+  {
+   "id": 61,
+   "subject": 9,
+   "activity": "LYING",
+   "offset": 46528,
+   "length": 832,
+   "firstWindow": 666,
+   "windows": 12
+  },
+  {
+   "id": 62,
+   "subject": 9,
+   "activity": "LYING",
+   "offset": 47360,
+   "length": 832,
+   "firstWindow": 678,
+   "windows": 12
+  },
+  {
+   "id": 63,
+   "subject": 9,
+   "activity": "WALKING",
+   "offset": 48192,
+   "length": 896,
+   "firstWindow": 690,
+   "windows": 13
+  },
+  {
+   "id": 64,
+   "subject": 9,
+   "activity": "WALKING",
+   "offset": 49088,
+   "length": 896,
+   "firstWindow": 703,
+   "windows": 13
+  },
+  {
+   "id": 65,
+   "subject": 9,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 49984,
+   "length": 192,
+   "firstWindow": 716,
+   "windows": 2
+  },
+  {
+   "id": 66,
+   "subject": 9,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 50176,
+   "length": 384,
+   "firstWindow": 718,
+   "windows": 5
+  },
+  {
+   "id": 67,
+   "subject": 9,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 50560,
+   "length": 320,
+   "firstWindow": 723,
+   "windows": 4
+  },
+  {
+   "id": 68,
+   "subject": 9,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 50880,
+   "length": 448,
+   "firstWindow": 727,
+   "windows": 6
+  },
+  {
+   "id": 69,
+   "subject": 9,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 51328,
+   "length": 192,
+   "firstWindow": 733,
+   "windows": 2
+  },
+  {
+   "id": 70,
+   "subject": 9,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 51520,
+   "length": 320,
+   "firstWindow": 735,
+   "windows": 4
+  },
+  {
+   "id": 71,
+   "subject": 9,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 51840,
+   "length": 576,
+   "firstWindow": 739,
+   "windows": 8
+  },
+  {
+   "id": 72,
+   "subject": 9,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 52416,
+   "length": 576,
+   "firstWindow": 747,
+   "windows": 8
+  },
+  {
+   "id": 73,
+   "subject": 9,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 52992,
+   "length": 576,
+   "firstWindow": 755,
+   "windows": 8
+  },
+  {
+   "id": 74,
+   "subject": 9,
+   "activity": "STANDING",
+   "offset": 53568,
+   "length": 768,
+   "firstWindow": 763,
+   "windows": 11
+  },
+  {
+   "id": 75,
+   "subject": 9,
+   "activity": "STANDING",
+   "offset": 54336,
+   "length": 832,
+   "firstWindow": 774,
+   "windows": 12
+  },
+  {
+   "id": 76,
+   "subject": 9,
+   "activity": "SITTING",
+   "offset": 55168,
+   "length": 832,
+   "firstWindow": 786,
+   "windows": 12
+  },
+  {
+   "id": 77,
+   "subject": 9,
+   "activity": "SITTING",
+   "offset": 56000,
+   "length": 896,
+   "firstWindow": 798,
+   "windows": 13
+  },
+  {
+   "id": 78,
+   "subject": 9,
+   "activity": "LYING",
+   "offset": 56896,
+   "length": 768,
+   "firstWindow": 811,
+   "windows": 11
+  },
+  {
+   "id": 79,
+   "subject": 9,
+   "activity": "LYING",
+   "offset": 57664,
+   "length": 1024,
+   "firstWindow": 822,
+   "windows": 15
+  },
+  {
+   "id": 80,
+   "subject": 9,
+   "activity": "WALKING",
+   "offset": 58688,
+   "length": 896,
+   "firstWindow": 837,
+   "windows": 13
+  },
+  {
+   "id": 81,
+   "subject": 9,
+   "activity": "WALKING",
+   "offset": 59584,
+   "length": 896,
+   "firstWindow": 850,
+   "windows": 13
+  },
+  {
+   "id": 82,
+   "subject": 9,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 60480,
+   "length": 512,
+   "firstWindow": 863,
+   "windows": 7
+  },
+  {
+   "id": 83,
+   "subject": 9,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 60992,
+   "length": 512,
+   "firstWindow": 870,
+   "windows": 7
+  },
+  {
+   "id": 84,
+   "subject": 9,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 61504,
+   "length": 576,
+   "firstWindow": 877,
+   "windows": 8
+  },
+  {
+   "id": 85,
+   "subject": 9,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 62080,
+   "length": 576,
+   "firstWindow": 885,
+   "windows": 8
+  },
+  {
+   "id": 86,
+   "subject": 9,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 62656,
+   "length": 512,
+   "firstWindow": 893,
+   "windows": 7
+  },
+  {
+   "id": 87,
+   "subject": 9,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 63168,
+   "length": 512,
+   "firstWindow": 900,
+   "windows": 7
+  },
+  {
+   "id": 88,
+   "subject": 10,
+   "activity": "STANDING",
+   "offset": 63680,
+   "length": 832,
+   "firstWindow": 907,
+   "windows": 12
+  },
+  {
+   "id": 89,
+   "subject": 10,
+   "activity": "STANDING",
+   "offset": 64512,
+   "length": 768,
+   "firstWindow": 919,
+   "windows": 11
+  },
+  {
+   "id": 90,
+   "subject": 10,
+   "activity": "SITTING",
+   "offset": 65280,
+   "length": 832,
+   "firstWindow": 930,
+   "windows": 12
+  },
+  {
+   "id": 91,
+   "subject": 10,
+   "activity": "SITTING",
+   "offset": 66112,
+   "length": 832,
+   "firstWindow": 942,
+   "windows": 12
+  },
+  {
+   "id": 92,
+   "subject": 10,
+   "activity": "LYING",
+   "offset": 66944,
+   "length": 1024,
+   "firstWindow": 954,
+   "windows": 15
+  },
+  {
+   "id": 93,
+   "subject": 10,
+   "activity": "LYING",
+   "offset": 67968,
+   "length": 1088,
+   "firstWindow": 969,
+   "windows": 16
+  },
+  {
+   "id": 94,
+   "subject": 10,
+   "activity": "WALKING",
+   "offset": 69056,
+   "length": 960,
+   "firstWindow": 985,
+   "windows": 14
+  },
+  {
+   "id": 95,
+   "subject": 10,
+   "activity": "WALKING",
+   "offset": 70016,
+   "length": 896,
+   "firstWindow": 999,
+   "windows": 13
+  },
+  {
+   "id": 96,
+   "subject": 10,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 70912,
+   "length": 448,
+   "firstWindow": 1012,
+   "windows": 6
+  },
+  {
+   "id": 97,
+   "subject": 10,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 71360,
+   "length": 448,
+   "firstWindow": 1018,
+   "windows": 6
+  },
+  {
+   "id": 98,
+   "subject": 10,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 71808,
+   "length": 512,
+   "firstWindow": 1024,
+   "windows": 7
+  },
+  {
+   "id": 99,
+   "subject": 10,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 72320,
+   "length": 512,
+   "firstWindow": 1031,
+   "windows": 7
+  },
+  {
+   "id": 100,
+   "subject": 10,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 72832,
+   "length": 576,
+   "firstWindow": 1038,
+   "windows": 8
+  },
+  {
+   "id": 101,
+   "subject": 10,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 73408,
+   "length": 576,
+   "firstWindow": 1046,
+   "windows": 8
+  },
+  {
+   "id": 102,
+   "subject": 10,
+   "activity": "STANDING",
+   "offset": 73984,
+   "length": 768,
+   "firstWindow": 1054,
+   "windows": 11
+  },
+  {
+   "id": 103,
+   "subject": 10,
+   "activity": "STANDING",
+   "offset": 74752,
+   "length": 704,
+   "firstWindow": 1065,
+   "windows": 10
+  },
+  {
+   "id": 104,
+   "subject": 10,
+   "activity": "SITTING",
+   "offset": 75456,
+   "length": 1152,
+   "firstWindow": 1075,
+   "windows": 17
+  },
+  {
+   "id": 105,
+   "subject": 10,
+   "activity": "SITTING",
+   "offset": 76608,
+   "length": 896,
+   "firstWindow": 1092,
+   "windows": 13
+  },
+  {
+   "id": 106,
+   "subject": 10,
+   "activity": "LYING",
+   "offset": 77504,
+   "length": 704,
+   "firstWindow": 1105,
+   "windows": 10
+  },
+  {
+   "id": 107,
+   "subject": 10,
+   "activity": "LYING",
+   "offset": 78208,
+   "length": 1152,
+   "firstWindow": 1115,
+   "windows": 17
+  },
+  {
+   "id": 108,
+   "subject": 10,
+   "activity": "WALKING",
+   "offset": 79360,
+   "length": 896,
+   "firstWindow": 1132,
+   "windows": 13
+  },
+  {
+   "id": 109,
+   "subject": 10,
+   "activity": "WALKING",
+   "offset": 80256,
+   "length": 896,
+   "firstWindow": 1145,
+   "windows": 13
+  },
+  {
+   "id": 110,
+   "subject": 10,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 81152,
+   "length": 448,
+   "firstWindow": 1158,
+   "windows": 6
+  },
+  {
+   "id": 111,
+   "subject": 10,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 81600,
+   "length": 448,
+   "firstWindow": 1164,
+   "windows": 6
+  },
+  {
+   "id": 112,
+   "subject": 10,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 82048,
+   "length": 512,
+   "firstWindow": 1170,
+   "windows": 7
+  },
+  {
+   "id": 113,
+   "subject": 10,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 82560,
+   "length": 576,
+   "firstWindow": 1177,
+   "windows": 8
+  },
+  {
+   "id": 114,
+   "subject": 10,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 83136,
+   "length": 576,
+   "firstWindow": 1185,
+   "windows": 8
+  },
+  {
+   "id": 115,
+   "subject": 10,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 83712,
+   "length": 576,
+   "firstWindow": 1193,
+   "windows": 8
+  },
+  {
+   "id": 116,
+   "subject": 12,
+   "activity": "STANDING",
+   "offset": 84288,
+   "length": 768,
+   "firstWindow": 1201,
+   "windows": 11
+  },
+  {
+   "id": 117,
+   "subject": 12,
+   "activity": "STANDING",
+   "offset": 85056,
+   "length": 1088,
+   "firstWindow": 1212,
+   "windows": 16
+  },
+  {
+   "id": 118,
+   "subject": 12,
+   "activity": "SITTING",
+   "offset": 86144,
+   "length": 832,
+   "firstWindow": 1228,
+   "windows": 12
+  },
+  {
+   "id": 119,
+   "subject": 12,
+   "activity": "SITTING",
+   "offset": 86976,
+   "length": 1088,
+   "firstWindow": 1240,
+   "windows": 16
+  },
+  {
+   "id": 120,
+   "subject": 12,
+   "activity": "LYING",
+   "offset": 88064,
+   "length": 960,
+   "firstWindow": 1256,
+   "windows": 14
+  },
+  {
+   "id": 121,
+   "subject": 12,
+   "activity": "LYING",
+   "offset": 89024,
+   "length": 896,
+   "firstWindow": 1270,
+   "windows": 13
+  },
+  {
+   "id": 122,
+   "subject": 12,
+   "activity": "WALKING",
+   "offset": 89920,
+   "length": 960,
+   "firstWindow": 1283,
+   "windows": 14
+  },
+  {
+   "id": 123,
+   "subject": 12,
+   "activity": "WALKING",
+   "offset": 90880,
+   "length": 896,
+   "firstWindow": 1297,
+   "windows": 13
+  },
+  {
+   "id": 124,
+   "subject": 12,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 91776,
+   "length": 640,
+   "firstWindow": 1310,
+   "windows": 9
+  },
+  {
+   "id": 125,
+   "subject": 12,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 92416,
+   "length": 576,
+   "firstWindow": 1319,
+   "windows": 8
+  },
+  {
+   "id": 126,
+   "subject": 12,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 92992,
+   "length": 576,
+   "firstWindow": 1327,
+   "windows": 8
+  },
+  {
+   "id": 127,
+   "subject": 12,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 93568,
+   "length": 640,
+   "firstWindow": 1335,
+   "windows": 9
+  },
+  {
+   "id": 128,
+   "subject": 12,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 94208,
+   "length": 640,
+   "firstWindow": 1344,
+   "windows": 9
+  },
+  {
+   "id": 129,
+   "subject": 12,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 94848,
+   "length": 640,
+   "firstWindow": 1353,
+   "windows": 9
+  },
+  {
+   "id": 130,
+   "subject": 12,
+   "activity": "STANDING",
+   "offset": 95488,
+   "length": 1536,
+   "firstWindow": 1362,
+   "windows": 23
+  },
+  {
+   "id": 131,
+   "subject": 12,
+   "activity": "STANDING",
+   "offset": 97024,
+   "length": 768,
+   "firstWindow": 1385,
+   "windows": 11
+  },
+  {
+   "id": 132,
+   "subject": 12,
+   "activity": "SITTING",
+   "offset": 97792,
+   "length": 576,
+   "firstWindow": 1396,
+   "windows": 8
+  },
+  {
+   "id": 133,
+   "subject": 12,
+   "activity": "SITTING",
+   "offset": 98368,
+   "length": 1024,
+   "firstWindow": 1404,
+   "windows": 15
+  },
+  {
+   "id": 134,
+   "subject": 12,
+   "activity": "LYING",
+   "offset": 99392,
+   "length": 1216,
+   "firstWindow": 1419,
+   "windows": 18
+  },
+  {
+   "id": 135,
+   "subject": 12,
+   "activity": "LYING",
+   "offset": 100608,
+   "length": 1024,
+   "firstWindow": 1437,
+   "windows": 15
+  },
+  {
+   "id": 136,
+   "subject": 12,
+   "activity": "WALKING",
+   "offset": 101632,
+   "length": 832,
+   "firstWindow": 1452,
+   "windows": 12
+  },
+  {
+   "id": 137,
+   "subject": 12,
+   "activity": "WALKING",
+   "offset": 102464,
+   "length": 768,
+   "firstWindow": 1464,
+   "windows": 11
+  },
+  {
+   "id": 138,
+   "subject": 12,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 103232,
+   "length": 512,
+   "firstWindow": 1475,
+   "windows": 7
+  },
+  {
+   "id": 139,
+   "subject": 12,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 103744,
+   "length": 512,
+   "firstWindow": 1482,
+   "windows": 7
+  },
+  {
+   "id": 140,
+   "subject": 12,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 104256,
+   "length": 512,
+   "firstWindow": 1489,
+   "windows": 7
+  },
+  {
+   "id": 141,
+   "subject": 12,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 104768,
+   "length": 576,
+   "firstWindow": 1496,
+   "windows": 8
+  },
+  {
+   "id": 142,
+   "subject": 12,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 105344,
+   "length": 576,
+   "firstWindow": 1504,
+   "windows": 8
+  },
+  {
+   "id": 143,
+   "subject": 12,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 105920,
+   "length": 640,
+   "firstWindow": 1512,
+   "windows": 9
+  },
+  {
+   "id": 144,
+   "subject": 13,
+   "activity": "STANDING",
+   "offset": 106560,
+   "length": 1088,
+   "firstWindow": 1521,
+   "windows": 16
+  },
+  {
+   "id": 145,
+   "subject": 13,
+   "activity": "STANDING",
+   "offset": 107648,
+   "length": 768,
+   "firstWindow": 1537,
+   "windows": 11
+  },
+  {
+   "id": 146,
+   "subject": 13,
+   "activity": "SITTING",
+   "offset": 108416,
+   "length": 896,
+   "firstWindow": 1548,
+   "windows": 13
+  },
+  {
+   "id": 147,
+   "subject": 13,
+   "activity": "SITTING",
+   "offset": 109312,
+   "length": 768,
+   "firstWindow": 1561,
+   "windows": 11
+  },
+  {
+   "id": 148,
+   "subject": 13,
+   "activity": "LYING",
+   "offset": 110080,
+   "length": 960,
+   "firstWindow": 1572,
+   "windows": 14
+  },
+  {
+   "id": 149,
+   "subject": 13,
+   "activity": "LYING",
+   "offset": 111040,
+   "length": 1280,
+   "firstWindow": 1586,
+   "windows": 19
+  },
+  {
+   "id": 150,
+   "subject": 13,
+   "activity": "WALKING",
+   "offset": 112320,
+   "length": 960,
+   "firstWindow": 1605,
+   "windows": 14
+  },
+  {
+   "id": 151,
+   "subject": 13,
+   "activity": "WALKING",
+   "offset": 113280,
+   "length": 1088,
+   "firstWindow": 1619,
+   "windows": 16
+  },
+  {
+   "id": 152,
+   "subject": 13,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 114368,
+   "length": 640,
+   "firstWindow": 1635,
+   "windows": 9
+  },
+  {
+   "id": 153,
+   "subject": 13,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 115008,
+   "length": 640,
+   "firstWindow": 1644,
+   "windows": 9
+  },
+  {
+   "id": 154,
+   "subject": 13,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 115648,
+   "length": 640,
+   "firstWindow": 1653,
+   "windows": 9
+  },
+  {
+   "id": 155,
+   "subject": 13,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 116288,
+   "length": 768,
+   "firstWindow": 1662,
+   "windows": 11
+  },
+  {
+   "id": 156,
+   "subject": 13,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 117056,
+   "length": 704,
+   "firstWindow": 1673,
+   "windows": 10
+  },
+  {
+   "id": 157,
+   "subject": 13,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 117760,
+   "length": 704,
+   "firstWindow": 1683,
+   "windows": 10
+  },
+  {
+   "id": 158,
+   "subject": 13,
+   "activity": "STANDING",
+   "offset": 118464,
+   "length": 960,
+   "firstWindow": 1693,
+   "windows": 14
+  },
+  {
+   "id": 159,
+   "subject": 13,
+   "activity": "STANDING",
+   "offset": 119424,
+   "length": 1088,
+   "firstWindow": 1707,
+   "windows": 16
+  },
+  {
+   "id": 160,
+   "subject": 13,
+   "activity": "SITTING",
+   "offset": 120512,
+   "length": 704,
+   "firstWindow": 1723,
+   "windows": 10
+  },
+  {
+   "id": 161,
+   "subject": 13,
+   "activity": "SITTING",
+   "offset": 121216,
+   "length": 1024,
+   "firstWindow": 1733,
+   "windows": 15
+  },
+  {
+   "id": 162,
+   "subject": 13,
+   "activity": "LYING",
+   "offset": 122240,
+   "length": 896,
+   "firstWindow": 1748,
+   "windows": 13
+  },
+  {
+   "id": 163,
+   "subject": 13,
+   "activity": "LYING",
+   "offset": 123136,
+   "length": 1088,
+   "firstWindow": 1761,
+   "windows": 16
+  },
+  {
+   "id": 164,
+   "subject": 13,
+   "activity": "WALKING",
+   "offset": 124224,
+   "length": 896,
+   "firstWindow": 1777,
+   "windows": 13
+  },
+  {
+   "id": 165,
+   "subject": 13,
+   "activity": "WALKING",
+   "offset": 125120,
+   "length": 960,
+   "firstWindow": 1790,
+   "windows": 14
+  },
+  {
+   "id": 166,
+   "subject": 13,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 126080,
+   "length": 512,
+   "firstWindow": 1804,
+   "windows": 7
+  },
+  {
+   "id": 167,
+   "subject": 13,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 126592,
+   "length": 512,
+   "firstWindow": 1811,
+   "windows": 7
+  },
+  {
+   "id": 168,
+   "subject": 13,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 127104,
+   "length": 448,
+   "firstWindow": 1818,
+   "windows": 6
+  },
+  {
+   "id": 169,
+   "subject": 13,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 127552,
+   "length": 576,
+   "firstWindow": 1824,
+   "windows": 8
+  },
+  {
+   "id": 170,
+   "subject": 13,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 128128,
+   "length": 576,
+   "firstWindow": 1832,
+   "windows": 8
+  },
+  {
+   "id": 171,
+   "subject": 13,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 128704,
+   "length": 576,
+   "firstWindow": 1840,
+   "windows": 8
+  },
+  {
+   "id": 172,
+   "subject": 18,
+   "activity": "STANDING",
+   "offset": 129280,
+   "length": 1408,
+   "firstWindow": 1848,
+   "windows": 21
+  },
+  {
+   "id": 173,
+   "subject": 18,
+   "activity": "STANDING",
+   "offset": 130688,
+   "length": 1280,
+   "firstWindow": 1869,
+   "windows": 19
+  },
+  {
+   "id": 174,
+   "subject": 18,
+   "activity": "SITTING",
+   "offset": 131968,
+   "length": 960,
+   "firstWindow": 1888,
+   "windows": 14
+  },
+  {
+   "id": 175,
+   "subject": 18,
+   "activity": "SITTING",
+   "offset": 132928,
+   "length": 1088,
+   "firstWindow": 1902,
+   "windows": 16
+  },
+  {
+   "id": 176,
+   "subject": 18,
+   "activity": "LYING",
+   "offset": 134016,
+   "length": 1024,
+   "firstWindow": 1918,
+   "windows": 15
+  },
+  {
+   "id": 177,
+   "subject": 18,
+   "activity": "LYING",
+   "offset": 135040,
+   "length": 1152,
+   "firstWindow": 1933,
+   "windows": 17
+  },
+  {
+   "id": 178,
+   "subject": 18,
+   "activity": "WALKING",
+   "offset": 136192,
+   "length": 960,
+   "firstWindow": 1950,
+   "windows": 14
+  },
+  {
+   "id": 179,
+   "subject": 18,
+   "activity": "WALKING",
+   "offset": 137152,
+   "length": 1024,
+   "firstWindow": 1964,
+   "windows": 15
+  },
+  {
+   "id": 180,
+   "subject": 18,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 138176,
+   "length": 704,
+   "firstWindow": 1979,
+   "windows": 10
+  },
+  {
+   "id": 181,
+   "subject": 18,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 138880,
+   "length": 704,
+   "firstWindow": 1989,
+   "windows": 10
+  },
+  {
+   "id": 182,
+   "subject": 18,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 139584,
+   "length": 640,
+   "firstWindow": 1999,
+   "windows": 9
+  },
+  {
+   "id": 183,
+   "subject": 18,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 140224,
+   "length": 640,
+   "firstWindow": 2008,
+   "windows": 9
+  },
+  {
+   "id": 184,
+   "subject": 18,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 140864,
+   "length": 640,
+   "firstWindow": 2017,
+   "windows": 9
+  },
+  {
+   "id": 185,
+   "subject": 18,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 141504,
+   "length": 704,
+   "firstWindow": 2026,
+   "windows": 10
+  },
+  {
+   "id": 186,
+   "subject": 18,
+   "activity": "STANDING",
+   "offset": 142208,
+   "length": 1216,
+   "firstWindow": 2036,
+   "windows": 18
+  },
+  {
+   "id": 187,
+   "subject": 18,
+   "activity": "STANDING",
+   "offset": 143424,
+   "length": 1024,
+   "firstWindow": 2054,
+   "windows": 15
+  },
+  {
+   "id": 188,
+   "subject": 18,
+   "activity": "SITTING",
+   "offset": 144448,
+   "length": 896,
+   "firstWindow": 2069,
+   "windows": 13
+  },
+  {
+   "id": 189,
+   "subject": 18,
+   "activity": "SITTING",
+   "offset": 145344,
+   "length": 960,
+   "firstWindow": 2082,
+   "windows": 14
+  },
+  {
+   "id": 190,
+   "subject": 18,
+   "activity": "LYING",
+   "offset": 146304,
+   "length": 1088,
+   "firstWindow": 2096,
+   "windows": 16
+  },
+  {
+   "id": 191,
+   "subject": 18,
+   "activity": "LYING",
+   "offset": 147392,
+   "length": 1152,
+   "firstWindow": 2112,
+   "windows": 17
+  },
+  {
+   "id": 192,
+   "subject": 18,
+   "activity": "WALKING",
+   "offset": 148544,
+   "length": 960,
+   "firstWindow": 2129,
+   "windows": 14
+  },
+  {
+   "id": 193,
+   "subject": 18,
+   "activity": "WALKING",
+   "offset": 149504,
+   "length": 896,
+   "firstWindow": 2143,
+   "windows": 13
+  },
+  {
+   "id": 194,
+   "subject": 18,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 150400,
+   "length": 640,
+   "firstWindow": 2156,
+   "windows": 9
+  },
+  {
+   "id": 195,
+   "subject": 18,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 151040,
+   "length": 640,
+   "firstWindow": 2165,
+   "windows": 9
+  },
+  {
+   "id": 196,
+   "subject": 18,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 151680,
+   "length": 640,
+   "firstWindow": 2174,
+   "windows": 9
+  },
+  {
+   "id": 197,
+   "subject": 18,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 152320,
+   "length": 704,
+   "firstWindow": 2183,
+   "windows": 10
+  },
+  {
+   "id": 198,
+   "subject": 18,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 153024,
+   "length": 704,
+   "firstWindow": 2193,
+   "windows": 10
+  },
+  {
+   "id": 199,
+   "subject": 18,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 153728,
+   "length": 640,
+   "firstWindow": 2203,
+   "windows": 9
+  },
+  {
+   "id": 200,
+   "subject": 20,
+   "activity": "STANDING",
+   "offset": 154368,
+   "length": 1408,
+   "firstWindow": 2212,
+   "windows": 21
+  },
+  {
+   "id": 201,
+   "subject": 20,
+   "activity": "STANDING",
+   "offset": 155776,
+   "length": 1152,
+   "firstWindow": 2233,
+   "windows": 17
+  },
+  {
+   "id": 202,
+   "subject": 20,
+   "activity": "SITTING",
+   "offset": 156928,
+   "length": 1344,
+   "firstWindow": 2250,
+   "windows": 20
+  },
+  {
+   "id": 203,
+   "subject": 20,
+   "activity": "SITTING",
+   "offset": 158272,
+   "length": 1088,
+   "firstWindow": 2270,
+   "windows": 16
+  },
+  {
+   "id": 204,
+   "subject": 20,
+   "activity": "LYING",
+   "offset": 159360,
+   "length": 1152,
+   "firstWindow": 2286,
+   "windows": 17
+  },
+  {
+   "id": 205,
+   "subject": 20,
+   "activity": "LYING",
+   "offset": 160512,
+   "length": 960,
+   "firstWindow": 2303,
+   "windows": 14
+  },
+  {
+   "id": 206,
+   "subject": 20,
+   "activity": "WALKING",
+   "offset": 161472,
+   "length": 960,
+   "firstWindow": 2317,
+   "windows": 14
+  },
+  {
+   "id": 207,
+   "subject": 20,
+   "activity": "WALKING",
+   "offset": 162432,
+   "length": 896,
+   "firstWindow": 2331,
+   "windows": 13
+  },
+  {
+   "id": 208,
+   "subject": 20,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 163328,
+   "length": 512,
+   "firstWindow": 2344,
+   "windows": 7
+  },
+  {
+   "id": 209,
+   "subject": 20,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 163840,
+   "length": 512,
+   "firstWindow": 2351,
+   "windows": 7
+  },
+  {
+   "id": 210,
+   "subject": 20,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 164352,
+   "length": 576,
+   "firstWindow": 2358,
+   "windows": 8
+  },
+  {
+   "id": 211,
+   "subject": 20,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 164928,
+   "length": 576,
+   "firstWindow": 2366,
+   "windows": 8
+  },
+  {
+   "id": 212,
+   "subject": 20,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 165504,
+   "length": 704,
+   "firstWindow": 2374,
+   "windows": 10
+  },
+  {
+   "id": 213,
+   "subject": 20,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 166208,
+   "length": 576,
+   "firstWindow": 2384,
+   "windows": 8
+  },
+  {
+   "id": 214,
+   "subject": 20,
+   "activity": "STANDING",
+   "offset": 166784,
+   "length": 1344,
+   "firstWindow": 2392,
+   "windows": 20
+  },
+  {
+   "id": 215,
+   "subject": 20,
+   "activity": "STANDING",
+   "offset": 168128,
+   "length": 1024,
+   "firstWindow": 2412,
+   "windows": 15
+  },
+  {
+   "id": 216,
+   "subject": 20,
+   "activity": "SITTING",
+   "offset": 169152,
+   "length": 896,
+   "firstWindow": 2427,
+   "windows": 13
+  },
+  {
+   "id": 217,
+   "subject": 20,
+   "activity": "SITTING",
+   "offset": 170048,
+   "length": 1152,
+   "firstWindow": 2440,
+   "windows": 17
+  },
+  {
+   "id": 218,
+   "subject": 20,
+   "activity": "LYING",
+   "offset": 171200,
+   "length": 1280,
+   "firstWindow": 2457,
+   "windows": 19
+  },
+  {
+   "id": 219,
+   "subject": 20,
+   "activity": "LYING",
+   "offset": 172480,
+   "length": 1216,
+   "firstWindow": 2476,
+   "windows": 18
+  },
+  {
+   "id": 220,
+   "subject": 20,
+   "activity": "WALKING",
+   "offset": 173696,
+   "length": 832,
+   "firstWindow": 2494,
+   "windows": 12
+  },
+  {
+   "id": 221,
+   "subject": 20,
+   "activity": "WALKING",
+   "offset": 174528,
+   "length": 832,
+   "firstWindow": 2506,
+   "windows": 12
+  },
+  {
+   "id": 222,
+   "subject": 20,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 175360,
+   "length": 576,
+   "firstWindow": 2518,
+   "windows": 8
+  },
+  {
+   "id": 223,
+   "subject": 20,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 175936,
+   "length": 512,
+   "firstWindow": 2526,
+   "windows": 7
+  },
+  {
+   "id": 224,
+   "subject": 20,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 176448,
+   "length": 576,
+   "firstWindow": 2533,
+   "windows": 8
+  },
+  {
+   "id": 225,
+   "subject": 20,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 177024,
+   "length": 576,
+   "firstWindow": 2541,
+   "windows": 8
+  },
+  {
+   "id": 226,
+   "subject": 20,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 177600,
+   "length": 640,
+   "firstWindow": 2549,
+   "windows": 9
+  },
+  {
+   "id": 227,
+   "subject": 20,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 178240,
+   "length": 576,
+   "firstWindow": 2558,
+   "windows": 8
+  },
+  {
+   "id": 228,
+   "subject": 24,
+   "activity": "STANDING",
+   "offset": 178816,
+   "length": 1216,
+   "firstWindow": 2566,
+   "windows": 18
+  },
+  {
+   "id": 229,
+   "subject": 24,
+   "activity": "STANDING",
+   "offset": 180032,
+   "length": 1024,
+   "firstWindow": 2584,
+   "windows": 15
+  },
+  {
+   "id": 230,
+   "subject": 24,
+   "activity": "SITTING",
+   "offset": 181056,
+   "length": 1280,
+   "firstWindow": 2599,
+   "windows": 19
+  },
+  {
+   "id": 231,
+   "subject": 24,
+   "activity": "SITTING",
+   "offset": 182336,
+   "length": 1024,
+   "firstWindow": 2618,
+   "windows": 15
+  },
+  {
+   "id": 232,
+   "subject": 24,
+   "activity": "LYING",
+   "offset": 183360,
+   "length": 1216,
+   "firstWindow": 2633,
+   "windows": 18
+  },
+  {
+   "id": 233,
+   "subject": 24,
+   "activity": "LYING",
+   "offset": 184576,
+   "length": 1216,
+   "firstWindow": 2651,
+   "windows": 18
+  },
+  {
+   "id": 234,
+   "subject": 24,
+   "activity": "WALKING",
+   "offset": 185792,
+   "length": 960,
+   "firstWindow": 2669,
+   "windows": 14
+  },
+  {
+   "id": 235,
+   "subject": 24,
+   "activity": "WALKING",
+   "offset": 186752,
+   "length": 960,
+   "firstWindow": 2683,
+   "windows": 14
+  },
+  {
+   "id": 236,
+   "subject": 24,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 187712,
+   "length": 384,
+   "firstWindow": 2697,
+   "windows": 5
+  },
+  {
+   "id": 237,
+   "subject": 24,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 188096,
+   "length": 192,
+   "firstWindow": 2702,
+   "windows": 2
+  },
+  {
+   "id": 238,
+   "subject": 24,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 188288,
+   "length": 704,
+   "firstWindow": 2704,
+   "windows": 10
+  },
+  {
+   "id": 239,
+   "subject": 24,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 188992,
+   "length": 704,
+   "firstWindow": 2714,
+   "windows": 10
+  },
+  {
+   "id": 240,
+   "subject": 24,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 189696,
+   "length": 640,
+   "firstWindow": 2724,
+   "windows": 9
+  },
+  {
+   "id": 241,
+   "subject": 24,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 190336,
+   "length": 704,
+   "firstWindow": 2733,
+   "windows": 10
+  },
+  {
+   "id": 242,
+   "subject": 24,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 191040,
+   "length": 704,
+   "firstWindow": 2743,
+   "windows": 10
+  },
+  {
+   "id": 243,
+   "subject": 24,
+   "activity": "STANDING",
+   "offset": 191744,
+   "length": 1280,
+   "firstWindow": 2753,
+   "windows": 19
+  },
+  {
+   "id": 244,
+   "subject": 24,
+   "activity": "STANDING",
+   "offset": 193024,
+   "length": 1152,
+   "firstWindow": 2772,
+   "windows": 17
+  },
+  {
+   "id": 245,
+   "subject": 24,
+   "activity": "SITTING",
+   "offset": 194176,
+   "length": 960,
+   "firstWindow": 2789,
+   "windows": 14
+  },
+  {
+   "id": 246,
+   "subject": 24,
+   "activity": "SITTING",
+   "offset": 195136,
+   "length": 1344,
+   "firstWindow": 2803,
+   "windows": 20
+  },
+  {
+   "id": 247,
+   "subject": 24,
+   "activity": "LYING",
+   "offset": 196480,
+   "length": 1216,
+   "firstWindow": 2823,
+   "windows": 18
+  },
+  {
+   "id": 248,
+   "subject": 24,
+   "activity": "LYING",
+   "offset": 197696,
+   "length": 1216,
+   "firstWindow": 2841,
+   "windows": 18
+  },
+  {
+   "id": 249,
+   "subject": 24,
+   "activity": "WALKING",
+   "offset": 198912,
+   "length": 960,
+   "firstWindow": 2859,
+   "windows": 14
+  },
+  {
+   "id": 250,
+   "subject": 24,
+   "activity": "WALKING",
+   "offset": 199872,
+   "length": 1088,
+   "firstWindow": 2873,
+   "windows": 16
+  },
+  {
+   "id": 251,
+   "subject": 24,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 200960,
+   "length": 704,
+   "firstWindow": 2889,
+   "windows": 10
+  },
+  {
+   "id": 252,
+   "subject": 24,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 201664,
+   "length": 640,
+   "firstWindow": 2899,
+   "windows": 9
+  },
+  {
+   "id": 253,
+   "subject": 24,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 202304,
+   "length": 704,
+   "firstWindow": 2908,
+   "windows": 10
+  },
+  {
+   "id": 254,
+   "subject": 24,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 203008,
+   "length": 704,
+   "firstWindow": 2918,
+   "windows": 10
+  },
+  {
+   "id": 255,
+   "subject": 24,
+   "activity": "WALKING_DOWNSTAIRS",
+   "offset": 203712,
+   "length": 640,
+   "firstWindow": 2928,
+   "windows": 9
+  },
+  {
+   "id": 256,
+   "subject": 24,
+   "activity": "WALKING_UPSTAIRS",
+   "offset": 204352,
+   "length": 704,
+   "firstWindow": 2937,
+   "windows": 10
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "active_day",
+ "name": {"en": "Active day", "de": "Aktiver Tag", "zh": "活跃的一天"},
+ "description": {
+  "en": "Mostly walking and standing with short sitting phases; hydration needs rise with activity.",
+  "de": "Überwiegend Gehen und Stehen mit kurzen Sitzphasen; der Trinkbedarf steigt mit der Aktivität.",
+  "zh": "大部分时间在走动和站立，只有短时间坐着；喝水需求随活动增加。"
+ },
+ "start": "08:00",
+ "subjects": [20],
+ "seed": 3,
+ "steps": [
+  {"activity": "WALKING", "minutes": 20, "note": "commute"},
+  {"activity": "STANDING", "minutes": 10},
+  {"activity": "WALKING_UPSTAIRS", "minutes": 3},
+  {"activity": "WALKING", "minutes": 15},
+  {"activity": "SITTING", "minutes": 25},
+  {"activity": "WALKING", "minutes": 30, "note": "lunch walk"},
+  {"activity": "WALKING_DOWNSTAIRS", "minutes": 3},
+  {"activity": "STANDING", "minutes": 15},
+  {"activity": "WALKING", "minutes": 20},
+  {"activity": "SITTING", "minutes": 20},
+  {"activity": "WALKING", "minutes": 25},
+  {"activity": "STANDING", "minutes": 10},
+  {"activity": "LYING", "minutes": 20}
+ ]
+}
