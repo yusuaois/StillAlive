@@ -1,0 +1,20 @@
+# Normalise line endings in the repository; check out with the platform default.
+* text=auto
+
+# Scripts that must keep a specific line ending
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+gradlew text eol=lf
+*.sh    text eol=lf
+
+# Binary files (never touch line endings, no textual diff)
+*.bin      binary
+*.jar      binary
+*.aar      binary
+*.so       binary
+*.dll      binary
+*.png      binary
+*.jpg      binary
+*.webp     binary
+*.keystore binary
+*.jks      binary

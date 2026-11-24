@@ -1,0 +1,39 @@
+# Raw datasets (large, licensed separately)
+data/raw/
+
+# Python
+ml/.venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Android / Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+# IDE build output (VS Code / Eclipse Java tooling)
+bin/
+.classpath
+.project
+.settings/
+*.keystore
+*.jks
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Demo tooling state (pids, logs)
+tools/demo/.state/
+
+# Local editor settings and notebooks outside the repository
+.vscode/
+notebook/
