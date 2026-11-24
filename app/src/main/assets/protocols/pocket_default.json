@@ -1,0 +1,415 @@
+{
+  "format": "stillalive.protocol/1",
+  "id": "pocket_default",
+  "version": 1,
+  "name": {
+    "en": "Pocket protocol (about 40 min)",
+    "de": "Hosentaschen-Protokoll (etwa 40 min)",
+    "zh": "裤兜协议（约 40 分钟）"
+  },
+  "description": {
+    "en": "Default protocol: sitting, standing, walking, stairs, lying and sit-stand changes with the phone in the front trouser pocket, then on the desk and in the hand. Two segments of 100 counted steps check the step counter.",
+    "de": "Standardprotokoll: Sitzen, Stehen, Gehen, Treppen, Liegen und Wechsel Sitzen/Stehen mit dem Smartphone in der vorderen Hosentasche, danach auf dem Tisch und in der Hand. Zwei Abschnitte mit 100 gezählten Schritten prüfen den Schrittzähler.",
+    "zh": "默认协议：手机放在前裤兜里，依次坐、站、走、上下楼梯、躺以及坐站交替，然后放在桌上和拿在手里。两段各数 100 步，用来检查计步器。"
+  },
+  "transitionSeconds": 3,
+  "steps": [
+    {
+      "id": "sit_office",
+      "activity": "SITTING",
+      "location": "POCKET",
+      "seconds": 300,
+      "title": {
+        "en": "Sit on an office chair",
+        "de": "Auf einem Bürostuhl sitzen",
+        "zh": "坐在办公椅上"
+      },
+      "instruction": {
+        "en": "Put the phone in your front trouser pocket and sit on an office chair. Sit as you usually do.",
+        "de": "Steck das Smartphone in die vordere Hosentasche und setz dich auf einen Bürostuhl. Sitz so, wie du normalerweise sitzt.",
+        "zh": "把手机放进前裤兜，坐在办公椅上。像平时一样坐。"
+      },
+      "prepareSeconds": 20
+    },
+    {
+      "id": "stand",
+      "activity": "STANDING",
+      "location": "POCKET",
+      "seconds": 180,
+      "title": {
+        "en": "Stand still",
+        "de": "Ruhig stehen",
+        "zh": "站着不动"
+      },
+      "instruction": {
+        "en": "Stand up and stand still, arms relaxed.",
+        "de": "Steh auf und steh ruhig, die Arme locker.",
+        "zh": "站起来，站着不动，手臂放松。"
+      }
+    },
+    {
+      "id": "walk",
+      "activity": "WALKING",
+      "location": "POCKET",
+      "seconds": 240,
+      "title": {
+        "en": "Walk",
+        "de": "Gehen",
+        "zh": "走"
+      },
+      "instruction": {
+        "en": "Walk at a normal pace on level ground.",
+        "de": "Geh in normalem Tempo auf ebenem Boden.",
+        "zh": "在平地上以平常的速度走。"
+      }
+    },
+    {
+      "id": "walk_100",
+      "activity": null,
+      "location": "POCKET",
+      "seconds": 90,
+      "title": {
+        "en": "Walk and count 100 steps",
+        "de": "Gehen und 100 Schritte zählen",
+        "zh": "走路并数 100 步"
+      },
+      "instruction": {
+        "en": "Keep walking and count your steps, both feet. After 100 steps stop and stand still until the next signal.",
+        "de": "Geh weiter und zähle deine Schritte, beide Füße. Nach 100 Schritten bleib stehen, bis das nächste Signal kommt.",
+        "zh": "继续走并数步数，两只脚都算。走满 100 步后停下，站着不动，直到下一个提示。"
+      },
+      "countSteps": 100
+    },
+    {
+      "id": "upstairs",
+      "activity": "WALKING_UPSTAIRS",
+      "location": "POCKET",
+      "seconds": 60,
+      "title": {
+        "en": "Walk upstairs",
+        "de": "Treppe hinauf",
+        "zh": "上楼"
+      },
+      "instruction": {
+        "en": "Optional: walk up the stairs at a normal pace, about three to four floors. Without stairs, skip this step and the next.",
+        "de": "Optional: Geh in normalem Tempo die Treppe hinauf, etwa drei bis vier Stockwerke. Ohne Treppe diesen und den nächsten Schritt überspringen.",
+        "zh": "可选：以平常的速度上楼，大约三到四层。没有楼梯就跳过这一步和下一步。"
+      },
+      "prepareSeconds": 30,
+      "optional": true
+    },
+    {
+      "id": "downstairs",
+      "activity": "WALKING_DOWNSTAIRS",
+      "location": "POCKET",
+      "seconds": 60,
+      "title": {
+        "en": "Walk downstairs",
+        "de": "Treppe hinab",
+        "zh": "下楼"
+      },
+      "instruction": {
+        "en": "Turn around and walk down the stairs at a normal pace.",
+        "de": "Dreh um und geh in normalem Tempo die Treppe hinab.",
+        "zh": "转身，以平常的速度下楼。"
+      },
+      "prepareSeconds": 10,
+      "optional": true
+    },
+    {
+      "id": "sit_sofa",
+      "activity": "SITTING",
+      "location": "POCKET",
+      "seconds": 180,
+      "title": {
+        "en": "Sit on a sofa or lean back",
+        "de": "Auf dem Sofa sitzen oder zurücklehnen",
+        "zh": "坐在沙发上或向后靠"
+      },
+      "instruction": {
+        "en": "Sit on a sofa, or lean back in an armchair, phone still in the pocket.",
+        "de": "Setz dich aufs Sofa oder lehn dich in einem Sessel zurück, das Smartphone bleibt in der Tasche.",
+        "zh": "坐在沙发上，或靠在扶手椅上，手机仍在裤兜里。"
+      },
+      "prepareSeconds": 30
+    },
+    {
+      "id": "lie",
+      "activity": "LYING",
+      "location": "POCKET",
+      "seconds": 120,
+      "title": {
+        "en": "Lie down",
+        "de": "Hinlegen",
+        "zh": "躺下"
+      },
+      "instruction": {
+        "en": "Lie down on your back on a sofa or bed. The phone stays in the pocket.",
+        "de": "Leg dich auf den Rücken, auf ein Sofa oder Bett. Das Smartphone bleibt in der Tasche.",
+        "zh": "仰面躺在沙发或床上。手机留在裤兜里。"
+      },
+      "prepareSeconds": 15
+    },
+    {
+      "id": "stand_1",
+      "activity": "STANDING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Stand up",
+        "de": "Aufstehen",
+        "zh": "站起来"
+      },
+      "instruction": {
+        "en": "Sit on a chair. Six times you will stand up and sit down again, 20 seconds each. Now stand up and stand still.",
+        "de": "Setz dich auf einen Stuhl. Sechsmal stehst du auf und setzt dich wieder, je 20 Sekunden. Jetzt aufstehen und ruhig stehen.",
+        "zh": "坐在椅子上。接下来要站起、坐下各六次，每次 20 秒。现在站起来，站着不动。"
+      },
+      "prepareSeconds": 15
+    },
+    {
+      "id": "sit_1",
+      "activity": "SITTING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Sit down",
+        "de": "Hinsetzen",
+        "zh": "坐下"
+      },
+      "instruction": {
+        "en": "Sit down on the chair.",
+        "de": "Setz dich auf den Stuhl.",
+        "zh": "在椅子上坐下。"
+      }
+    },
+    {
+      "id": "stand_2",
+      "activity": "STANDING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Stand up",
+        "de": "Aufstehen",
+        "zh": "站起来"
+      },
+      "instruction": {
+        "en": "Stand up and stand still.",
+        "de": "Steh auf und steh ruhig.",
+        "zh": "站起来，站着不动。"
+      }
+    },
+    {
+      "id": "sit_2",
+      "activity": "SITTING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Sit down",
+        "de": "Hinsetzen",
+        "zh": "坐下"
+      },
+      "instruction": {
+        "en": "Sit down on the chair.",
+        "de": "Setz dich auf den Stuhl.",
+        "zh": "在椅子上坐下。"
+      }
+    },
+    {
+      "id": "stand_3",
+      "activity": "STANDING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Stand up",
+        "de": "Aufstehen",
+        "zh": "站起来"
+      },
+      "instruction": {
+        "en": "Stand up and stand still.",
+        "de": "Steh auf und steh ruhig.",
+        "zh": "站起来，站着不动。"
+      }
+    },
+    {
+      "id": "sit_3",
+      "activity": "SITTING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Sit down",
+        "de": "Hinsetzen",
+        "zh": "坐下"
+      },
+      "instruction": {
+        "en": "Sit down on the chair.",
+        "de": "Setz dich auf den Stuhl.",
+        "zh": "在椅子上坐下。"
+      }
+    },
+    {
+      "id": "stand_4",
+      "activity": "STANDING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Stand up",
+        "de": "Aufstehen",
+        "zh": "站起来"
+      },
+      "instruction": {
+        "en": "Stand up and stand still.",
+        "de": "Steh auf und steh ruhig.",
+        "zh": "站起来，站着不动。"
+      }
+    },
+    {
+      "id": "sit_4",
+      "activity": "SITTING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Sit down",
+        "de": "Hinsetzen",
+        "zh": "坐下"
+      },
+      "instruction": {
+        "en": "Sit down on the chair.",
+        "de": "Setz dich auf den Stuhl.",
+        "zh": "在椅子上坐下。"
+      }
+    },
+    {
+      "id": "stand_5",
+      "activity": "STANDING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Stand up",
+        "de": "Aufstehen",
+        "zh": "站起来"
+      },
+      "instruction": {
+        "en": "Stand up and stand still.",
+        "de": "Steh auf und steh ruhig.",
+        "zh": "站起来，站着不动。"
+      }
+    },
+    {
+      "id": "sit_5",
+      "activity": "SITTING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Sit down",
+        "de": "Hinsetzen",
+        "zh": "坐下"
+      },
+      "instruction": {
+        "en": "Sit down on the chair.",
+        "de": "Setz dich auf den Stuhl.",
+        "zh": "在椅子上坐下。"
+      }
+    },
+    {
+      "id": "stand_6",
+      "activity": "STANDING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Stand up",
+        "de": "Aufstehen",
+        "zh": "站起来"
+      },
+      "instruction": {
+        "en": "Stand up and stand still.",
+        "de": "Steh auf und steh ruhig.",
+        "zh": "站起来，站着不动。"
+      }
+    },
+    {
+      "id": "sit_6",
+      "activity": "SITTING",
+      "location": "POCKET",
+      "seconds": 20,
+      "title": {
+        "en": "Sit down",
+        "de": "Hinsetzen",
+        "zh": "坐下"
+      },
+      "instruction": {
+        "en": "Sit down on the chair.",
+        "de": "Setz dich auf den Stuhl.",
+        "zh": "在椅子上坐下。"
+      }
+    },
+    {
+      "id": "desk_sit",
+      "activity": "SITTING",
+      "location": "DESK",
+      "seconds": 180,
+      "title": {
+        "en": "Phone on the desk, stay seated",
+        "de": "Smartphone auf dem Tisch, sitzen bleiben",
+        "zh": "手机放在桌上，继续坐着"
+      },
+      "instruction": {
+        "en": "Take the phone out, put it flat on the desk, screen up, and stay seated at the desk.",
+        "de": "Nimm das Smartphone heraus, leg es flach auf den Tisch, Bildschirm nach oben, und bleib am Tisch sitzen.",
+        "zh": "拿出手机，屏幕朝上平放在桌上，继续坐在桌前。"
+      },
+      "prepareSeconds": 20
+    },
+    {
+      "id": "desk_away",
+      "activity": "WALKING",
+      "location": "DESK",
+      "seconds": 180,
+      "title": {
+        "en": "Leave the phone, walk around",
+        "de": "Smartphone liegen lassen, herumgehen",
+        "zh": "离开手机，四处走走"
+      },
+      "instruction": {
+        "en": "Leave the phone on the desk, get up and walk around until the next signal.",
+        "de": "Lass das Smartphone auf dem Tisch liegen, steh auf und geh herum, bis das nächste Signal kommt.",
+        "zh": "把手机留在桌上，起身走动，直到下一个提示。"
+      }
+    },
+    {
+      "id": "hand_sit",
+      "activity": "SITTING",
+      "location": "HAND",
+      "seconds": 180,
+      "title": {
+        "en": "Use the phone seated",
+        "de": "Smartphone im Sitzen benutzen",
+        "zh": "坐着使用手机"
+      },
+      "instruction": {
+        "en": "Come back, pick up the phone, sit down and use it as usual, for example read or scroll.",
+        "de": "Komm zurück, nimm das Smartphone, setz dich und benutze es wie gewohnt, zum Beispiel lesen oder scrollen.",
+        "zh": "回来拿起手机，坐下像平时一样使用，例如阅读或滑动。"
+      },
+      "prepareSeconds": 30
+    },
+    {
+      "id": "hand_walk_100",
+      "activity": null,
+      "location": "HAND",
+      "seconds": 90,
+      "title": {
+        "en": "Walk with the phone, count 100 steps",
+        "de": "Mit Smartphone gehen, 100 Schritte zählen",
+        "zh": "拿着手机走路，数 100 步"
+      },
+      "instruction": {
+        "en": "Stand up and walk while looking at the phone. Count your steps; after 100 steps stop and stand still until the end.",
+        "de": "Steh auf und geh, während du auf das Smartphone schaust. Zähle deine Schritte; nach 100 Schritten bleib stehen bis zum Ende.",
+        "zh": "站起来边看手机边走。数步数；走满 100 步后停下，站着不动直到结束。"
+      },
+      "prepareSeconds": 15,
+      "countSteps": 100
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "format": "stillalive.protocol/1",
+  "id": "calibration_short",
+  "version": 1,
+  "name": {
+    "en": "Calibration (2 min)",
+    "de": "Kalibrierung (2 min)",
+    "zh": "校准（2 分钟）"
+  },
+  "description": {
+    "en": "Short calibration for a new pocket or a new person: sit, stand, walk.",
+    "de": "Kurze Kalibrierung für eine neue Tasche oder Person: sitzen, stehen, gehen.",
+    "zh": "换了裤兜或换了人时的简短校准：坐、站、走。"
+  },
+  "transitionSeconds": 3,
+  "steps": [
+    {
+      "id": "sit",
+      "activity": "SITTING",
+      "location": "POCKET",
+      "seconds": 30,
+      "title": {
+        "en": "Sit",
+        "de": "Sitzen",
+        "zh": "坐"
+      },
+      "instruction": {
+        "en": "Put the phone in your front trouser pocket and sit down.",
+        "de": "Steck das Smartphone in die vordere Hosentasche und setz dich.",
+        "zh": "把手机放进前裤兜，然后坐下。"
+      },
+      "prepareSeconds": 15
+    },
+    {
+      "id": "stand",
+      "activity": "STANDING",
+      "location": "POCKET",
+      "seconds": 30,
+      "title": {
+        "en": "Stand",
+        "de": "Stehen",
+        "zh": "站"
+      },
+      "instruction": {
+        "en": "Stand up and stand still.",
+        "de": "Steh auf und steh ruhig.",
+        "zh": "站起来，站着不动。"
+      }
+    },
+    {
+      "id": "walk",
+      "activity": "WALKING",
+      "location": "POCKET",
+      "seconds": 60,
+      "title": {
+        "en": "Walk",
+        "de": "Gehen",
+        "zh": "走"
+      },
+      "instruction": {
+        "en": "Walk at a normal pace on level ground.",
+        "de": "Geh in normalem Tempo auf ebenem Boden.",
+        "zh": "在平地上以平常的速度走。"
+      }
+    }
+  ]
+}

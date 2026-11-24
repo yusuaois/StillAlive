@@ -1,0 +1,185 @@
+{
+  "format": "stillalive.protocol/1",
+  "id": "desk_scenarios",
+  "version": 1,
+  "name": {
+    "en": "Desk scenarios (about 20 min)",
+    "de": "Schreibtisch-Szenarien (etwa 20 min)",
+    "zh": "桌面场景（约 20 分钟）"
+  },
+  "description": {
+    "en": "The phone lies or stands on the desk — screen off, in use, playing a video — while the person sits next to it or has left. Run it at one desk; record it twice, at different desks if possible.",
+    "de": "Das Smartphone liegt oder steht auf dem Tisch – Bildschirm aus, in Benutzung, mit laufendem Video –, während die Person daneben sitzt oder weggegangen ist. An einem Tisch durchführen; zweimal aufnehmen, möglichst an verschiedenen Tischen.",
+    "zh": "手机平放或立在桌上——熄屏、使用中、播放视频——人坐在旁边或已经离开。在同一张桌子上完成；录两次，尽量在不同的桌子上。"
+  },
+  "transitionSeconds": 3,
+  "steps": [
+    {
+      "id": "desk_typing",
+      "activity": "SITTING",
+      "location": "DESK",
+      "seconds": 180,
+      "title": {
+        "en": "Type at the desk",
+        "de": "Am Tisch tippen",
+        "zh": "在桌前打字"
+      },
+      "instruction": {
+        "en": "Put the phone flat on the desk and press the power button so the screen is off. Sit at the desk and type on your computer as usual.",
+        "de": "Leg das Smartphone flach auf den Tisch und drück die Ein-Aus-Taste, damit der Bildschirm aus ist. Setz dich an den Tisch und tippe wie gewohnt am Computer.",
+        "zh": "把手机平放在桌上，按电源键熄屏。坐在桌前，像平时一样在电脑上打字。"
+      },
+      "prepareSeconds": 30,
+      "conditions": {
+        "phonePose": "FLAT",
+        "screen": "OFF",
+        "deskActivity": "TYPING",
+        "person": "PRESENT",
+        "scenario": "typing"
+      }
+    },
+    {
+      "id": "desk_still",
+      "activity": "SITTING",
+      "location": "DESK",
+      "seconds": 180,
+      "title": {
+        "en": "Sit still, do not touch the desk",
+        "de": "Still sitzen, Tisch nicht berühren",
+        "zh": "安静坐着，不碰桌子"
+      },
+      "instruction": {
+        "en": "Stop typing. Stay seated without touching the desk: read, or watch the computer screen.",
+        "de": "Hör auf zu tippen. Bleib sitzen, ohne den Tisch zu berühren: lies oder schau auf den Computerbildschirm.",
+        "zh": "停止打字。坐着不碰桌子：看书或看电脑屏幕。"
+      },
+      "conditions": {
+        "phonePose": "FLAT",
+        "screen": "OFF",
+        "deskActivity": "NONE",
+        "person": "PRESENT",
+        "scenario": "still"
+      }
+    },
+    {
+      "id": "desk_phone_use",
+      "activity": "SITTING",
+      "location": "DESK",
+      "seconds": 120,
+      "title": {
+        "en": "Use the phone on the desk",
+        "de": "Smartphone auf dem Tisch benutzen",
+        "zh": "在桌上使用手机"
+      },
+      "instruction": {
+        "en": "Wake the phone and unlock it, but leave it lying flat on the desk. Scroll and tap now and then.",
+        "de": "Weck das Smartphone auf und entsperre es, lass es aber flach auf dem Tisch liegen. Scrolle und tippe ab und zu.",
+        "zh": "点亮并解锁手机，但让它继续平放在桌上。时不时滑动和点击。"
+      },
+      "prepareSeconds": 15,
+      "conditions": {
+        "phonePose": "FLAT",
+        "screen": "ON",
+        "deskActivity": "PHONE_USE",
+        "person": "PRESENT",
+        "scenario": "phone_use"
+      }
+    },
+    {
+      "id": "desk_video_upright",
+      "activity": "SITTING",
+      "location": "DESK",
+      "seconds": 180,
+      "title": {
+        "en": "Watch a video, phone standing",
+        "de": "Video schauen, Smartphone aufgestellt",
+        "zh": "看视频，手机立着"
+      },
+      "instruction": {
+        "en": "Start a video in any app and stand the phone up against something on the desk. Sit and watch. The recording keeps running in the background; follow the vibration.",
+        "de": "Starte in einer beliebigen App ein Video und stell das Smartphone auf dem Tisch an etwas an. Setz dich und schau zu. Die Aufnahme läuft im Hintergrund weiter; richte dich nach der Vibration.",
+        "zh": "在任意 App 中播放视频，把手机靠着桌上的东西立起来。坐着观看。录制在后台继续运行；按振动提示操作。"
+      },
+      "prepareSeconds": 30,
+      "conditions": {
+        "phonePose": "UPRIGHT",
+        "screen": "VIDEO",
+        "deskActivity": "NONE",
+        "person": "PRESENT",
+        "scenario": "video"
+      }
+    },
+    {
+      "id": "desk_video_flat",
+      "activity": "SITTING",
+      "location": "DESK",
+      "seconds": 120,
+      "title": {
+        "en": "Watch a video, phone flat",
+        "de": "Video schauen, Smartphone flach",
+        "zh": "看视频，手机平放"
+      },
+      "instruction": {
+        "en": "Lay the phone flat on the desk, keep the video playing and keep watching.",
+        "de": "Leg das Smartphone flach auf den Tisch, lass das Video weiterlaufen und schau weiter zu.",
+        "zh": "把手机平放在桌上，视频继续播放，继续观看。"
+      },
+      "prepareSeconds": 10,
+      "conditions": {
+        "phonePose": "FLAT",
+        "screen": "VIDEO",
+        "deskActivity": "NONE",
+        "person": "PRESENT",
+        "scenario": "video"
+      }
+    },
+    {
+      "id": "desk_away",
+      "activity": "WALKING",
+      "location": "DESK",
+      "seconds": 180,
+      "title": {
+        "en": "Leave the phone, walk around",
+        "de": "Smartphone liegen lassen, herumgehen",
+        "zh": "离开手机，四处走走"
+      },
+      "instruction": {
+        "en": "Stop the video and turn the screen off; the phone stays flat on the desk. At the signal, get up and walk around nearby until the next signal.",
+        "de": "Beende das Video und schalte den Bildschirm aus; das Smartphone bleibt flach auf dem Tisch. Beim Signal aufstehen und in der Nähe herumgehen, bis das nächste Signal kommt.",
+        "zh": "停止视频并熄屏；手机继续平放在桌上。听到提示后起身，在附近走动，直到下一个提示。"
+      },
+      "prepareSeconds": 20,
+      "conditions": {
+        "phonePose": "FLAT",
+        "screen": "OFF",
+        "deskActivity": "NONE",
+        "person": "AWAY",
+        "scenario": "away"
+      }
+    },
+    {
+      "id": "desk_away_video",
+      "activity": "WALKING",
+      "location": "DESK",
+      "seconds": 120,
+      "title": {
+        "en": "Leave the video playing, walk around",
+        "de": "Video laufen lassen, herumgehen",
+        "zh": "让视频继续播放，四处走走"
+      },
+      "instruction": {
+        "en": "Come back to the desk and start a video again with the phone lying flat. At the signal, leave it playing, get up and walk around until the end, as if you had forgotten it.",
+        "de": "Komm zurück zum Tisch und starte wieder ein Video, das Smartphone liegt flach. Beim Signal lass es laufen, steh auf und geh bis zum Ende herum, als hättest du es vergessen.",
+        "zh": "回到桌前，手机平放，再次播放视频。听到提示后让它继续播放，起身走动直到结束，就像忘了它一样。"
+      },
+      "prepareSeconds": 45,
+      "conditions": {
+        "phonePose": "FLAT",
+        "screen": "VIDEO",
+        "deskActivity": "NONE",
+        "person": "AWAY",
+        "scenario": "away"
+      }
+    }
+  ]
+}
