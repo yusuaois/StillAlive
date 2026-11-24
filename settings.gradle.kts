@@ -22,6 +22,7 @@ rootProject.name = "StillAlive"
 
 include(":core:model")
 include(":core:common")
+include(":core:plugin-api")
 include(":core:ml")
 include(":core:sensing")
 
