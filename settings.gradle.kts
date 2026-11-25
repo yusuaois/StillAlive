@@ -35,4 +35,5 @@ include(":core:testing")
 include(":core:database")
 include(":core:permissions")
 include(":core:platform")
+include(":core:ui")
 

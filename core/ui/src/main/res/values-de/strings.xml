@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_invalid">Dieses Widget kann nicht angezeigt werden</string>
+    <string name="widget_failed">Die Daten konnten nicht geladen werden: %1$s</string>
+    <string name="widget_no_data">Noch keine Daten</string>
+    <string name="widget_sensing_off">Die Erfassung ist aus</string>
+    <string name="widget_for_duration">seit %1$s</string>
+    <string name="widget_confidence">Konfidenz %1$d %%</string>
+    <string name="widget_vs_yesterday">ggü. gestern</string>
+    <string name="widget_vs_last_week">ggü. letzter Woche</string>
+    <string name="widget_delta_more">%1$s mehr als %2$s</string>
+    <string name="widget_delta_less">%1$s weniger als %2$s</string>
+    <string name="widget_delta_same">Gleich wie %1$s</string>
+    <string name="widget_period_yesterday">gestern</string>
+    <string name="widget_period_last_week">letzte Woche</string>
+    <string name="widget_of_goal">von %1$s</string>
+    <string name="widget_goal_reached">Ziel erreicht</string>
+    <string name="widget_over_limit">Über dem Limit</string>
+    <string name="widget_countdown_none">Keine Erinnerung geplant</string>
+    <string name="widget_countdown_due">Jetzt fällig</string>
+    <string name="widget_countdown_in">in %1$s</string>
+    <string name="widget_countdown_at">um %1$s</string>
+    <string name="widget_list_empty">Nichts in diesem Zeitraum</string>
+    <string name="widget_other">Sonstige</string>
+    <string name="widget_no_data_span">Keine Daten</string>
+    <string name="widget_chart_summary">%1$s: %2$s</string>
+    <string name="widget_moving_average">Trend (Mittel über %1$s)</string>
+    <string name="widget_average_complete">Mittelwert der abgeschlossenen Zeiträume</string>
+    <string name="widget_markers">Ereignisse</string>
+    <plurals name="widget_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <string name="widget_edit">Bearbeiten</string>
+    <string name="widget_delete">Löschen</string>
+    <string name="widget_delete_confirm">Den Eintrag von %1$s löschen?</string>
+    <string name="widget_save">Speichern</string>
+    <string name="widget_cancel">Abbrechen</string>
+    <string name="widget_ok">OK</string>
+    <string name="widget_amount">Menge</string>
+    <string name="widget_time">Uhrzeit</string>
+    <string name="widget_input_range">%1$s bis %2$s</string>
+    <string name="widget_today">Heute</string>
+    <string name="widget_yesterday">Gestern</string>
+    <string name="widget_previous_day">Vorheriger Tag</string>
+    <string name="widget_next_day">Nächster Tag</string>
+    <string name="widget_day">Tag</string>
+</resources>

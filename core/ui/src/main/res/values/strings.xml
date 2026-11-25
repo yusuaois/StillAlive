@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_invalid">This widget cannot be shown</string>
+    <string name="widget_failed">Could not load the data: %1$s</string>
+    <string name="widget_no_data">No data yet</string>
+    <string name="widget_sensing_off">Sensing is off</string>
+    <string name="widget_for_duration">for %1$s</string>
+    <string name="widget_confidence">Confidence %1$d %%</string>
+    <string name="widget_vs_yesterday">vs. yesterday</string>
+    <string name="widget_vs_last_week">vs. last week</string>
+    <string name="widget_delta_more">%1$s more than %2$s</string>
+    <string name="widget_delta_less">%1$s less than %2$s</string>
+    <string name="widget_delta_same">Same as %1$s</string>
+    <string name="widget_period_yesterday">yesterday</string>
+    <string name="widget_period_last_week">last week</string>
+    <string name="widget_of_goal">of %1$s</string>
+    <string name="widget_goal_reached">Goal reached</string>
+    <string name="widget_over_limit">Over the limit</string>
+    <string name="widget_countdown_none">No reminder planned</string>
+    <string name="widget_countdown_due">Due now</string>
+    <string name="widget_countdown_in">in %1$s</string>
+    <string name="widget_countdown_at">at %1$s</string>
+    <string name="widget_list_empty">Nothing in this period</string>
+    <string name="widget_other">Other</string>
+    <string name="widget_no_data_span">No data</string>
+    <string name="widget_chart_summary">%1$s: %2$s</string>
+    <string name="widget_moving_average">Trend (%1$s average)</string>
+    <string name="widget_average_complete">Average of the complete periods</string>
+    <string name="widget_markers">Events</string>
+    <plurals name="widget_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="widget_edit">Edit</string>
+    <string name="widget_delete">Delete</string>
+    <string name="widget_delete_confirm">Delete the entry of %1$s?</string>
+    <string name="widget_save">Save</string>
+    <string name="widget_cancel">Cancel</string>
+    <string name="widget_ok">OK</string>
+    <string name="widget_amount">Amount</string>
+    <string name="widget_time">Time</string>
+    <string name="widget_input_range">%1$s to %2$s</string>
+    <string name="widget_today">Today</string>
+    <string name="widget_yesterday">Yesterday</string>
+    <string name="widget_previous_day">Previous day</string>
+    <string name="widget_next_day">Next day</string>
+    <string name="widget_day">Day</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_invalid">无法显示这张卡片</string>
+    <string name="widget_failed">无法加载数据：%1$s</string>
+    <string name="widget_no_data">暂无数据</string>
+    <string name="widget_sensing_off">检测已关闭</string>
+    <string name="widget_for_duration">已持续 %1$s</string>
+    <string name="widget_confidence">置信度 %1$d%%</string>
+    <string name="widget_vs_yesterday">与昨天相比</string>
+    <string name="widget_vs_last_week">与上周相比</string>
+    <string name="widget_delta_more">比%2$s多 %1$s</string>
+    <string name="widget_delta_less">比%2$s少 %1$s</string>
+    <string name="widget_delta_same">与%1$s持平</string>
+    <string name="widget_period_yesterday">昨天</string>
+    <string name="widget_period_last_week">上周</string>
+    <string name="widget_of_goal">目标 %1$s</string>
+    <string name="widget_goal_reached">已达成目标</string>
+    <string name="widget_over_limit">超出上限</string>
+    <string name="widget_countdown_none">没有计划中的提醒</string>
+    <string name="widget_countdown_due">现在到期</string>
+    <string name="widget_countdown_in">%1$s 后</string>
+    <string name="widget_countdown_at">于 %1$s</string>
+    <string name="widget_list_empty">这段时间没有记录</string>
+    <string name="widget_other">其他</string>
+    <string name="widget_no_data_span">无数据</string>
+    <string name="widget_chart_summary">%1$s：%2$s</string>
+    <string name="widget_moving_average">趋势（%1$s 平均）</string>
+    <string name="widget_average_complete">完整时段的平均值</string>
+    <string name="widget_markers">事件</string>
+    <plurals name="widget_days">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <string name="widget_edit">编辑</string>
+    <string name="widget_delete">删除</string>
+    <string name="widget_delete_confirm">删除 %1$s 的这条记录？</string>
+    <string name="widget_save">保存</string>
+    <string name="widget_cancel">取消</string>
+    <string name="widget_ok">确定</string>
+    <string name="widget_amount">数量</string>
+    <string name="widget_time">时间</string>
+    <string name="widget_input_range">%1$s 至 %2$s</string>
+    <string name="widget_today">今天</string>
+    <string name="widget_yesterday">昨天</string>
+    <string name="widget_previous_day">前一天</string>
+    <string name="widget_next_day">后一天</string>
+    <string name="widget_day">日期</string>
+</resources>
