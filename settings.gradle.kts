@@ -19,6 +19,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "StillAlive"
 
+include(":app")
 
 include(":core:model")
 include(":core:common")
