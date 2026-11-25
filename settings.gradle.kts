@@ -38,3 +38,4 @@ include(":core:platform")
 include(":core:ui")
 
 include(":feature:sedentary")
+include(":feature:hydration")
