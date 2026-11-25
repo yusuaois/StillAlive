@@ -1,0 +1,66 @@
+{
+  "_comment": "StillAlive: added by setup.py to the tenant's Root Rule Chain, behind the Message Type Switch's 'Post telemetry' output. A phone whose safety check reached the contact step sends safetyAlertSince (the time of its last sign of activity); > 0 raises the device alarm 'No sign of life', 0 clears it. Only that time is in the alarm — no location, no health data.",
+  "from": "Message Type Switch",
+  "relation": "Post telemetry",
+  "nodes": [
+    {
+      "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+      "name": "Safety alert?",
+      "configurationVersion": 0,
+      "configuration": {
+        "scriptLang": "TBEL",
+        "jsScript": "return msg.safetyAlertSince !== undefined;",
+        "tbelScript": "return msg.safetyAlertSince != null;"
+      },
+      "additionalInfo": {"layoutX": 600, "layoutY": 520}
+    },
+    {
+      "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+      "name": "Contact notified?",
+      "configurationVersion": 0,
+      "configuration": {
+        "scriptLang": "TBEL",
+        "jsScript": "return msg.safetyAlertSince > 0;",
+        "tbelScript": "return parseDouble(String.valueOf(msg.safetyAlertSince)) > 0;"
+      },
+      "additionalInfo": {"layoutX": 600, "layoutY": 640}
+    },
+    {
+      "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+      "name": "No sign of life",
+      "configurationVersion": 0,
+      "configuration": {
+        "alarmType": "No sign of life",
+        "scriptLang": "TBEL",
+        "alarmDetailsBuildJs": "return {lastSignAt: msg.safetyAlertSince, text: 'No sign of activity since lastSignAt; no answer to the check'};",
+        "alarmDetailsBuildTbel": "var details = {};\ndetails.lastSignAt = msg.safetyAlertSince;\ndetails.text = 'No sign of activity since lastSignAt; no answer to the check';\nreturn details;",
+        "useMessageAlarmData": false,
+        "overwriteAlarmDetails": true,
+        "severity": "CRITICAL",
+        "propagate": false,
+        "propagateToOwner": false,
+        "propagateToTenant": true,
+        "relationTypes": [],
+        "dynamicSeverity": false
+      },
+      "additionalInfo": {"layoutX": 950, "layoutY": 600}
+    },
+    {
+      "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+      "name": "Clear no sign of life",
+      "configurationVersion": 0,
+      "configuration": {
+        "alarmType": "No sign of life",
+        "scriptLang": "TBEL",
+        "alarmDetailsBuildJs": "return {};",
+        "alarmDetailsBuildTbel": "return {};"
+      },
+      "additionalInfo": {"layoutX": 950, "layoutY": 720}
+    }
+  ],
+  "connections": [
+    {"from": "Safety alert?", "to": "Contact notified?", "type": "True"},
+    {"from": "Contact notified?", "to": "No sign of life", "type": "True"},
+    {"from": "Contact notified?", "to": "Clear no sign of life", "type": "False"}
+  ]
+}

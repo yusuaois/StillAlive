@@ -1,0 +1,41 @@
+name: stillalive-iot
+
+services:
+  postgres:
+    image: "postgres:16.10"
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: thingsboard
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - tb-postgres-data:/var/lib/postgresql/data
+    mem_limit: 512m
+
+  thingsboard-ce:
+    # Pinned to 4.3.1.x: from 4.4 on the first start needs a licence key tied to a ThingsBoard account.
+    image: "thingsboard/tb-node:4.3.1.8"
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "${TB_HTTP_PORT:-9090}:8080"
+      - "${TB_MQTT_PORT:-1883}:1883"
+    environment:
+      TB_SERVICE_ID: tb-ce-node
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thingsboard
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      TB_QUEUE_TYPE: in-memory
+      JAVA_OPTS: "-Xms512M -Xmx1200M"
+      # Seconds without data before a device counts as inactive.
+      DEFAULT_INACTIVITY_TIMEOUT: "600"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+    mem_limit: 1800m
+
+volumes:
+  tb-postgres-data:
+    name: stillalive-tb-postgres-data

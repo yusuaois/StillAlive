@@ -1,0 +1,100 @@
+{
+  "ruleChain": {
+    "name": "Department alarms",
+    "type": "CORE",
+    "root": false,
+    "debugMode": false,
+    "additionalInfo": {
+      "description": "StillAlive: the default rule chain of the asset profile 'department'. When the aggregator updates alarmSedentaryMin (today's sedentary minutes per person, -1 when the department has fewer than 5 participants), it is compared with the department's server attribute sedentaryAlarmMinPP; above it an alarm 'High sedentary time' is created (propagated to the customer), otherwise cleared."
+    }
+  },
+  "metadata": {
+    "firstNodeIndex": 0,
+    "nodes": [
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbMsgTypeFilterNode",
+        "name": "Attribute updates",
+        "configurationVersion": 0,
+        "configuration": {"messageTypes": ["ATTRIBUTES_UPDATED", "POST_ATTRIBUTES_REQUEST"]},
+        "additionalInfo": {"layoutX": 300, "layoutY": 150}
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Has alarmSedentaryMin",
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "TBEL",
+          "jsScript": "return msg.alarmSedentaryMin !== undefined;",
+          "tbelScript": "return msg.alarmSedentaryMin != null;"
+        },
+        "additionalInfo": {"layoutX": 300, "layoutY": 270}
+      },
+      {
+        "type": "org.thingsboard.rule.engine.metadata.TbGetAttributesNode",
+        "name": "Department threshold",
+        "configurationVersion": 1,
+        "configuration": {
+          "clientAttributeNames": [],
+          "sharedAttributeNames": [],
+          "serverAttributeNames": ["sedentaryAlarmMinPP"],
+          "latestTsKeyNames": [],
+          "tellFailureIfAbsent": false,
+          "getLatestValueWithTs": false,
+          "fetchTo": "METADATA"
+        },
+        "additionalInfo": {"layoutX": 300, "layoutY": 390}
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Above threshold?",
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "TBEL",
+          "jsScript": "var t = metadata.ss_sedentaryAlarmMinPP ? parseFloat(metadata.ss_sedentaryAlarmMinPP) : 300; return msg.alarmSedentaryMin >= 0 && msg.alarmSedentaryMin > t;",
+          "tbelScript": "var t = metadata.ss_sedentaryAlarmMinPP != null ? parseDouble(metadata.ss_sedentaryAlarmMinPP) : 300.0;\nvar v = parseDouble(String.valueOf(msg.alarmSedentaryMin));\nreturn v >= 0 && v > t;"
+        },
+        "additionalInfo": {"layoutX": 300, "layoutY": 510}
+      },
+      {
+        "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+        "name": "High sedentary time",
+        "configurationVersion": 0,
+        "configuration": {
+          "alarmType": "High sedentary time",
+          "scriptLang": "TBEL",
+          "alarmDetailsBuildJs": "var details = {}; details.sedentaryMinPerPerson = msg.alarmSedentaryMin; details.threshold = metadata.ss_sedentaryAlarmMinPP; return details;",
+          "alarmDetailsBuildTbel": "var details = {};\ndetails.sedentaryMinPerPerson = msg.alarmSedentaryMin;\ndetails.threshold = metadata.ss_sedentaryAlarmMinPP;\nreturn details;",
+          "useMessageAlarmData": false,
+          "overwriteAlarmDetails": true,
+          "severity": "WARNING",
+          "propagate": false,
+          "propagateToOwner": true,
+          "propagateToTenant": true,
+          "relationTypes": [],
+          "dynamicSeverity": false
+        },
+        "additionalInfo": {"layoutX": 650, "layoutY": 450}
+      },
+      {
+        "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+        "name": "Clear high sedentary time",
+        "configurationVersion": 0,
+        "configuration": {
+          "alarmType": "High sedentary time",
+          "scriptLang": "TBEL",
+          "alarmDetailsBuildJs": "var details = {}; details.sedentaryMinPerPerson = msg.alarmSedentaryMin; return details;",
+          "alarmDetailsBuildTbel": "var details = {};\ndetails.sedentaryMinPerPerson = msg.alarmSedentaryMin;\nreturn details;"
+        },
+        "additionalInfo": {"layoutX": 650, "layoutY": 590}
+      }
+    ],
+    "connections": [
+      {"fromIndex": 0, "toIndex": 1, "type": "True"},
+      {"fromIndex": 1, "toIndex": 2, "type": "True"},
+      {"fromIndex": 2, "toIndex": 3, "type": "Success"},
+      {"fromIndex": 3, "toIndex": 4, "type": "True"},
+      {"fromIndex": 3, "toIndex": 5, "type": "False"}
+    ],
+    "ruleChainConnections": null
+  }
+}

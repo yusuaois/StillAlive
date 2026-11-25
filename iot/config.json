@@ -1,0 +1,30 @@
+{
+  "_comment": "The demo company for local development. Tokens are fixed so that the app and the simulator can be set up without looking them up; they are local demo credentials, not secrets of a real deployment.",
+  "url": "http://127.0.0.1:9090",
+  "mqtt": {"host": "127.0.0.1", "port": 1883},
+  "timezone": "Europe/Berlin",
+  "sysadmin": {"email": "sysadmin@thingsboard.org", "password": "sysadmin"},
+  "tenant": {
+    "title": "StillAlive Service",
+    "admin": {"email": "operator@stillalive.example", "password": "StillAlive-operator-1", "firstName": "Service", "lastName": "Operator"}
+  },
+  "customer": {
+    "title": "Muster GmbH",
+    "user": {"email": "health@muster.example", "password": "Muster-health-1", "firstName": "Health", "lastName": "Manager"}
+  },
+  "deviceProfile": "stillalive-phone",
+  "assetProfile": "department",
+  "minGroupSize": 5,
+  "dpEpsilon": null,
+  "sedentaryAlarmMinPerPerson": 300,
+  "departments": [
+    {"name": "Office", "devices": ["DEMO", "P1", "P2", "S01", "S02", "S03", "S04", "S05", "S06"]},
+    {"name": "Sales", "devices": ["S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14"]},
+    {"name": "Workshop", "devices": ["S15", "S16", "S17", "S18", "S19"]},
+    {"name": "Lab", "devices": ["S20", "S21", "S22"]}
+  ],
+  "simulated": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22"],
+  "demoDevice": "DEMO",
+  "tokenPrefix": "stillalive-",
+  "seed": 20261124
+}
