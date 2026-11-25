@@ -37,3 +37,4 @@ include(":core:permissions")
 include(":core:platform")
 include(":core:ui")
 
+include(":feature:sedentary")
