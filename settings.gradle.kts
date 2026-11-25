@@ -32,4 +32,5 @@ include(":core:scripting")
 include(":core:runtime")
 include(":core:testing")
 
+include(":core:database")
 
