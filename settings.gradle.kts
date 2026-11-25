@@ -39,3 +39,4 @@ include(":core:ui")
 
 include(":feature:sedentary")
 include(":feature:hydration")
+include(":feature:activity")
