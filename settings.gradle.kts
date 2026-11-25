@@ -27,5 +27,9 @@ include(":core:ml")
 include(":core:sensing")
 include(":core:datahub")
 include(":core:notify")
+include(":core:plugin-host")
+include(":core:scripting")
+include(":core:runtime")
+include(":core:testing")
 
 
