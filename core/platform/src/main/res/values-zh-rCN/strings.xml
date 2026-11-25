@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_service">检测状态</string>
+    <string name="service_starting">StillAlive 正在启动……</string>
+    <string name="service_live_title">正在识别你的活动</string>
+    <string name="service_recording_title">正在录制传感器数据</string>
+    <string name="service_waiting_for_data">正在等待传感器数据</string>
+    <string name="service_posture_line">%1$s，自 %2$s 起</string>
+    <string name="service_replay_title">回放：%1$s</string>
+    <string name="service_replay_line">%1$s · %2$d× · %3$d%%</string>
+    <string name="service_replay_paused">暂停于 %1$s</string>
+    <string name="service_replay_finished">回放已结束</string>
+    <string name="service_stop">停止</string>
+    <string name="service_demo_data">演示数据</string>
+
+    <string name="posture_sedentary">坐着或躺着</string>
+    <string name="posture_standing">站着</string>
+    <string name="posture_active">活动中</string>
+    <string name="posture_unknown">未知</string>
+    <plurals name="cue_prepare">
+        <item quantity="other">下一步：%1$s。%2$s %3$d 秒后开始。</item>
+    </plurals>
+    <string name="cue_start">现在：%1$s。</string>
+    <plurals name="cue_upcoming">
+        <item quantity="other">%1$d 秒后：%2$s。</item>
+    </plurals>
+    <string name="cue_paused">已暂停。</string>
+    <string name="cue_resumed">已继续。</string>
+    <string name="cue_finished">协议完成。谢谢！现在可以把手机拿出来了。</string>
+    <string name="cue_stopped">录制已停止。</string>
+    <plurals name="cue_count_steps">
+        <item quantity="other">数 %1$d 步。</item>
+    </plurals>
+    <plurals name="cue_minutes">
+        <item quantity="other">%1$d 分钟。</item>
+    </plurals>
+    <plurals name="cue_seconds">
+        <item quantity="other">%1$d 秒。</item>
+    </plurals>
+    <string name="service_protocol_line">第 %1$d/%2$d 步 · %3$s · %4$s</string>
+    <string name="service_protocol_paused">已暂停 · 第 %1$d/%2$d 步 · %3$s</string>
+    <string name="safety_alert_title">你还好吗？</string>
+    <string name="safety_alert_ok">我没事</string>
+</resources>

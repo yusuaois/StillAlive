@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_service">Erfassungsstatus</string>
+    <string name="service_starting">StillAlive startet …</string>
+    <string name="service_live_title">Deine Aktivität wird erkannt</string>
+    <string name="service_recording_title">Sensordaten werden aufgezeichnet</string>
+    <string name="service_waiting_for_data">Warte auf Sensordaten</string>
+    <string name="service_posture_line">%1$s seit %2$s</string>
+    <string name="service_replay_title">Wiedergabe: %1$s</string>
+    <string name="service_replay_line">%1$s · %2$d× · %3$d %%</string>
+    <string name="service_replay_paused">Pausiert bei %1$s</string>
+    <string name="service_replay_finished">Wiedergabe beendet</string>
+    <string name="service_stop">Beenden</string>
+    <string name="service_demo_data">Demodaten</string>
+
+    <string name="posture_sedentary">Sitzend oder liegend</string>
+    <string name="posture_standing">Stehend</string>
+    <string name="posture_active">Aktiv</string>
+    <string name="posture_unknown">Unbekannt</string>
+    <plurals name="cue_prepare">
+        <item quantity="one">Als Nächstes: %1$s. %2$s Beginn in %3$d Sekunde.</item>
+        <item quantity="other">Als Nächstes: %1$s. %2$s Beginn in %3$d Sekunden.</item>
+    </plurals>
+    <string name="cue_start">Jetzt: %1$s.</string>
+    <plurals name="cue_upcoming">
+        <item quantity="one">In %1$d Sekunde: %2$s.</item>
+        <item quantity="other">In %1$d Sekunden: %2$s.</item>
+    </plurals>
+    <string name="cue_paused">Pausiert.</string>
+    <string name="cue_resumed">Weiter.</string>
+    <string name="cue_finished">Protokoll abgeschlossen. Danke! Du kannst das Smartphone herausnehmen.</string>
+    <string name="cue_stopped">Aufnahme beendet.</string>
+    <plurals name="cue_count_steps">
+        <item quantity="one">Zähle %1$d Schritt.</item>
+        <item quantity="other">Zähle %1$d Schritte.</item>
+    </plurals>
+    <plurals name="cue_minutes">
+        <item quantity="one">%1$d Minute.</item>
+        <item quantity="other">%1$d Minuten.</item>
+    </plurals>
+    <plurals name="cue_seconds">
+        <item quantity="one">%1$d Sekunde.</item>
+        <item quantity="other">%1$d Sekunden.</item>
+    </plurals>
+    <string name="service_protocol_line">Schritt %1$d von %2$d · %3$s · %4$s</string>
+    <string name="service_protocol_paused">Pausiert · Schritt %1$d von %2$d · %3$s</string>
+    <string name="safety_alert_title">Alles in Ordnung?</string>
+    <string name="safety_alert_ok">Mir geht\'s gut</string>
+</resources>
