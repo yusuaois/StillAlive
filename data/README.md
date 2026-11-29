@@ -1,6 +1,6 @@
 # Data
 
-Nothing under `data/raw/` is committed.
+Nothing under `data/raw/` or `data/external/` is committed.
 
 ## `raw/uci-har/` — UCI HAR
 
@@ -39,3 +39,18 @@ Pocket and desk recordings of the two participants, P1 and P2, in the app's reco
 (`data/raw/own/<person>/<session>/rec-*.csv` with a `.json` sidecar each; see `docs/data-pipeline.md`). They are
 personal motion data and are not part of the repository. `tools/device/pull_recordings.py` copies recordings from a
 phone into this layout.
+
+## `external/` — public pocket datasets for the cross-dataset validation
+
+Downloaded by `research/cross_dataset/download.py`, which checks every file against the SHA-256 checksums in
+`research/cross_dataset/manifest.json` and extracts only what the study uses
+([`research/cross_dataset/README.md`](../research/cross_dataset/README.md)).
+
+| Path | Dataset | Content | Unit and convention |
+| --- | --- | --- | --- |
+| `external/motionsense/A_DeviceMotion_data/<activity>_<trial>/sub_<n>.csv` | MotionSense (24 people, iPhone 6s, front trouser pocket), GitHub repository at a fixed commit | Core Motion attitude, gravity, rotation rate, user acceleration per trial, 50 Hz, no timestamps | gravity and user acceleration in g with gravity pointing toward the earth (Android: a = −9.80665 · (gravity + user acceleration)); rad/s |
+| `external/realworld/thigh/proband<n>/<acc\|gyr>_<activity>[_<part>]_thigh.csv` | RealWorld (HAR), thigh position (15 people, Galaxy S4, trouser pocket), official full archive (deleted after extraction) | accelerometer and gyroscope of seven activities | m/s² including gravity, Android device frame; rad/s; `attr_time` is the delivery time in epoch ms |
+| `external/realworld/photos/` (optional, `--photos`) | RealWorld thigh photos | used only to note the trouser type; they show people and are never published | – |
+
+Licences: the MotionSense repository is MIT-licensed and its Kaggle mirror lists the Open Database License; the
+RealWorld page states no licence and asks users to cite its paper. Neither dataset is redistributed here.

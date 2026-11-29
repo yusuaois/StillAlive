@@ -11,9 +11,12 @@ dashboard, and user scripts.
 The recognition pipeline starts from a model trained on the public UCI HAR dataset (phone at the waist), shows that
 it transfers poorly to the pocket, and replaces the posture decision with the inclination of the thigh, measured
 by the phone's long axis. On pocket recordings of two participants, posture accuracy rises from 81.8 % / 78.6 % to
-99.8 % / 95.8 % (leave-one-person-out), while the motion model keeps recognising walking and stairs. All feature
-extraction is implemented twice, in Python for training and in Kotlin for inference, and checked against shared
-golden vectors.
+99.8 % / 95.8 % (leave-one-person-out), while the motion model keeps recognising walking and stairs. On two public
+pocket datasets with 39 further people (MotionSense, RealWorld), the shipped recognizer reaches 95.9 % and 94.9 %
+posture accuracy without any adaptation, against 75.4 % and 79.4 % for v1. Classifiers trained within each of these
+datasets are more accurate there, but trained on another dataset they fall to 51.9–91.0 %, while the two-stage design
+stays at 95.8–97.7 % ([technical report](docs/report/main.pdf)). All feature extraction is implemented twice, in
+Python for training and in Kotlin for inference, and checked against shared golden vectors.
 
 <p align="center">
   <img src="docs/images/screenshot_home.png" width="24%" alt="Home dashboard">
@@ -31,6 +34,12 @@ golden vectors.
 | Model v1 with the phone in the pocket (own recordings, posture, smoothed) | 79.5 % | [`pocket_eval_v1.md`](ml/reports/pocket_eval_v1.md) |
 | Pocket posture accuracy, P1 / P2 held out: v1 → v2 (default threshold) → v2 (personal calibration) | 81.8 % / 78.6 % → 99.8 % / 95.6 % → 99.8 % / 95.8 % | [`activity_v2.md`](ml/reports/activity_v2.md) |
 | Standing recall in the pocket, P1 / P2: v1 → v2 after calibration | 0.0 % / 0.0 % → 100.0 % / 97.0 % | [`activity_v2.md`](ml/reports/activity_v2.md) |
+| Public pocket datasets without adaptation, posture accuracy, MotionSense (24 people) / RealWorld (15): v1 → v2 | 75.4 % / 79.4 % → 95.9 % / 94.9 % | [`cross_dataset.md`](ml/reports/cross_dataset.md) |
+| People at 95 % or more with v2, MotionSense / RealWorld | 75 % / 67 % | [`cross_dataset.md`](ml/reports/cross_dataset.md) |
+| Classifiers trained within the same dataset (leave one person out), MotionSense / RealWorld: boosting; logistic regression | 98.8 % / 95.4 %; 98.4 % / 98.7 % | [`cross_dataset.md`](ml/reports/cross_dataset.md) |
+| Gap of v2 to in-dataset boosting on MotionSense | 2.9 points [1.0, 6.6], 18 of 24 people better; Holm-corrected p = 0.068 | [`cross_dataset.md`](ml/reports/cross_dataset.md) |
+| Trained on another dataset, mean posture accuracy: direct classifier vs two-stage design | 51.9–91.0 % vs 95.8–97.7 % | [`cross_dataset.md`](ml/reports/cross_dataset.md) |
+| Personal calibration, MotionSense / RealWorld | +1.6 / +0.1 points (Holm-corrected p = 0.068 / 0.909) | [`cross_dataset.md`](ml/reports/cross_dataset.md) |
 | Logistic regression vs one-hidden-layer MLP, sitting F1 on unseen UCI subjects | 0.864 vs 0.844 | [`model_comparison.md`](ml/reports/model_comparison.md) |
 | Off-body detection: off-body windows recognised / on-body windows kept (with gyroscope) | 97.4 % / 100.0 % | [`off_body.md`](ml/reports/off_body.md) |
 | Delay from putting the phone down to "off the body" (median / max) | 5.1 s / 7.7 s | [`off_body.md`](ml/reports/off_body.md) |
@@ -58,6 +67,12 @@ come from the protocol: the app announces each step and stores its boundaries wi
 recordings are personal motion data and are **not published**; the repository contains the models trained with
 them, aggregate results, and the plots in [`analysis/time_series.ipynb`](analysis/time_series.ipynb).
 
+**Public pocket datasets (evaluation only).** MotionSense (Malekzadeh et al., 2019; 24 people, iPhone 6s in the front
+trouser pocket) and the thigh position of RealWorld (HAR) (Sztyler & Stuckenschmidt, 2016; 15 people, Galaxy S4 in a
+trouser pocket) test whether the recognizer works for other people and phones. They are downloaded and checked against
+SHA-256 checksums by [`research/cross_dataset/download.py`](research/cross_dataset/download.py) and not redistributed
+([`research/cross_dataset/README.md`](research/cross_dataset/README.md)).
+
 ```mermaid
 flowchart LR
     A["Accelerometer + gyroscope<br/>device frame, m/s², rad/s"] --> B["Resampling<br/>50 Hz"]
@@ -83,6 +98,11 @@ flowchart LR
   and tested on the 9 unseen test subjects. In the pocket, leave-one-person-out: the motion model of each column is
   trained without the held-out person, whose whole recording then runs through the recognizer in order. The personal
   calibration is evaluated on the same recordings ([`docs/evaluation.md`](docs/evaluation.md)).
+- **Cross-dataset validation.** A plan registered before any result ([`PLAN.md`](research/cross_dataset/PLAN.md))
+  applies the shipped recognizers unchanged to MotionSense and RealWorld, compares them with classifiers trained on
+  the other people of the same dataset and with a train-on-one, test-on-another matrix, and tests the main comparisons
+  per person (Wilcoxon, Holm correction) ([`cross_dataset.md`](ml/reports/cross_dataset.md),
+  [technical report](docs/report/main.pdf)).
 - **Off-body detection.** Proximity, the gyroscope noise floor and the orientation detect a phone lying on a desk;
   while it lies there, the posture before the put-down is presumed.
 - **Adaptive reminder timing.** A contextual bandit (Thompson sampling) chooses between sending a drink reminder at
@@ -98,9 +118,16 @@ flowchart LR
 
 ## Limitations
 
-- **Two participants, one pocket recording each.** The results show the size of the effect (v1 does not work in a
-  pocket, the thigh angle does), not a confidence interval; other trousers, phone orientations and days are not
-  covered.
+- **Scripted recordings.** The own data come from two people with one pocket recording each; the cross-dataset study
+  adds 39 people from two public datasets. All recordings follow a script (one activity at a time, no free-living
+  days), and in RealWorld the calibration windows come from the same recordings as the test windows, which favours
+  calibration ([`cross_dataset.md`](ml/reports/cross_dataset.md)).
+- **Not everyone is recognised well.** With v2, the worst person reaches 76.8 % on MotionSense and 80.5 % on
+  RealWorld: steep sitting thigh angles, a phone lying across the thigh and lying with a raised thigh; label noise in
+  RealWorld also counts as error ([`cross_dataset.md`](ml/reports/cross_dataset.md)). A higher threshold and a calibration against the
+  person's own standing direction did better on these data but are exploratory, not changes to the app.
+- **The off-body rule depends on the phone's sensor noise.** With the proximity reading unknown, it fired on the very
+  quiet iPhone signal inside the pocket (MotionSense 95.9 % → 93.6 %) ([`cross_dataset.md`](ml/reports/cross_dataset.md)).
 - **Front trouser pocket.** The thigh-angle rule assumes the phone in a front trouser pocket; elsewhere the last
   posture recognised in the pocket is held.
 - **Walking of P2.** About one walking or stairs window in nine of P2 was recognised as standing
@@ -134,6 +161,10 @@ With UCI HAR in `data/raw/uci-har/` ([`data/README.md`](data/README.md)), from t
 | `python ml/step_report.py` | `ml/reports/step_detection.md` |
 | `python ml/adaptive_timing.py` | `ml/reports/adaptive_timing.md`, its figures and the golden file of the Kotlin port |
 | `python tools/docs/make_figures.py` | `docs/images/posture_accuracy.png` |
+| `python research/cross_dataset/download.py` | MotionSense and RealWorld (thigh) in `data/external/`, checked against `manifest.json` |
+| `python research/cross_dataset/run.py` | `research/cross_dataset/results/` (needs the own recordings and UCI HAR) |
+| `python research/cross_dataset/report.py` | `ml/reports/cross_dataset.md`, its figures, `docs/report/generated/` |
+| `latexmk -pdf main.tex` in `docs/report/` | `docs/report/main.pdf` |
 
 `ml/train_v2.py`, `ml/evaluate_recordings.py`, `ml/evaluate_off_body.py` and `analysis/time_series.ipynb` need the
 own recordings in `data/raw/own/`, which are not published. Retraining may select a different regularisation C than
@@ -152,14 +183,16 @@ ml/             Python reference implementation, training, evaluation, reports
 analysis/       notebooks: UCI HAR exploration, time-series analysis
 iot/            ThingsBoard set-up, department aggregator, simulator
 tools/          replay assets, device tools, development stack, figures
-docs/           technical documentation
+research/       cross-dataset validation: plan, code, tests, per-person results
+docs/           technical documentation, technical report (docs/report/)
 ```
 
 Documentation: [architecture](docs/architecture.md) · [data contract](docs/data-contract.md) ·
 [data pipeline](docs/data-pipeline.md) · [activity recognition](docs/activity-recognition.md) ·
 [evaluation](docs/evaluation.md) · [adaptive timing](docs/adaptive-timing.md) ·
 [safety check](docs/safety-check.md) · [privacy](docs/privacy.md) · [IoT platform](docs/iot-platform.md) ·
-[scripting](docs/scripting.md) · [development](docs/development.md)
+[scripting](docs/scripting.md) · [development](docs/development.md) ·
+[technical report: cross-dataset validation](docs/report/main.pdf)
 
 ## Maintainer
 
@@ -178,6 +211,16 @@ licence. Please cite the dataset and the paper:
 - Anguita, D., Ghio, A., Oneto, L., Parra, X., & Reyes-Ortiz, J. L. (2013). A Public Domain Dataset for Human
   Activity Recognition Using Smartphones. *21st European Symposium on Artificial Neural Networks, Computational
   Intelligence and Machine Learning (ESANN 2013)*, Bruges, Belgium.
+
+The cross-dataset results (`research/cross_dataset/results/`, `ml/reports/cross_dataset*`, `docs/report/`) are
+computed from MotionSense and RealWorld (HAR), which are not redistributed here. Please cite them as their authors ask:
+
+- Malekzadeh, M., Clegg, R. G., Cavallaro, A., & Haddadi, H. (2019). Mobile Sensor Data Anonymization. *Proceedings
+  of the International Conference on Internet of Things Design and Implementation (IoTDI '19)*, 49–58.
+  https://doi.org/10.1145/3302505.3310068
+- Sztyler, T., & Stuckenschmidt, H. (2016). On-body localization of wearable devices: An investigation of
+  position-aware activity recognition. *2016 IEEE International Conference on Pervasive Computing and Communications
+  (PerCom)*, 1–9. https://doi.org/10.1109/PERCOM.2016.7456521
 
 To cite this repository, see [`CITATION.cff`](CITATION.cff).
 

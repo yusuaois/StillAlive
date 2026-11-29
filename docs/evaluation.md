@@ -10,6 +10,7 @@ What was measured, how, and what came out. Every number below is copied from a g
 | [`model_comparison.md`](../ml/reports/model_comparison.md) | [`ml/compare_models.py`](../ml/compare_models.py) | LR vs MLP, extra features, smoothing, ablation of the 561-feature baseline |
 | [`pocket_eval_v1.md`](../ml/reports/pocket_eval_v1.md) | [`ml/evaluate_recordings.py`](../ml/evaluate_recordings.py) | model v1 on own recordings, orientation-free features, the desk, step counting |
 | [`activity_v2.md`](../ml/reports/activity_v2.md) | [`ml/train_v2.py`](../ml/train_v2.py) | recognizer v2, leave-one-person-out, calibration |
+| [`cross_dataset.md`](../ml/reports/cross_dataset.md) | [`research/cross_dataset/run.py`](../research/cross_dataset/run.py), [`report.py`](../research/cross_dataset/report.py) | v1, v2 and calibration on MotionSense and RealWorld, in-dataset references, cross-dataset matrix |
 | [`off_body.md`](../ml/reports/off_body.md) | [`ml/evaluate_off_body.py`](../ml/evaluate_off_body.py) | phone off the body |
 | [`step_detection.md`](../ml/reports/step_detection.md) | [`ml/step_report.py`](../ml/step_report.py) | software step detection on the replay data |
 | [`adaptive_timing.md`](../ml/reports/adaptive_timing.md) | [`ml/adaptive_timing.py`](../ml/adaptive_timing.py) | adaptive reminder timing, simulated people |
@@ -28,6 +29,7 @@ in training and test. Every split is by person or session.
 | Model v1 in the pocket | 4 own recordings (P1, P2) | model v1 is trained on UCI only; the quick experiments train on one person and test on the other | as above, per location, orientation, person |
 | Recognizer v2 | 2 pocket recordings | **leave-one-person-out**: the motion model of each column is trained without the held-out person; the whole recording runs through the recognizer in order (placement, smoother and all) and the labelled windows are scored | posture accuracy (UNKNOWN counts as wrong), sitting F1 over sitting and standing windows, standing recall, walking and stairs recognised as active |
 | Calibration | the same | the first 30 s of *stand* and *sit_office* and 40 s of *walk* (5 s settle time each) stand in for the 2-minute calibration; these windows are left out of every score | the same, before and after |
+| Cross-dataset validation | MotionSense (24 people), RealWorld thigh (15), the 2 pocket recordings | plan registered before any result; shipped models unchanged; classifiers trained on the other people of the same dataset; train on one dataset, test on another; edges of each recording and calibration windows not scored | the above plus balanced accuracy, sit/stand F1, sitting, walking and stairs recall; 95 % BCa intervals over people; Wilcoxon tests with Holm correction |
 | Off the body | 2 desk recordings + the desk steps of 2 pocket recordings | the shipped recognizer over every recording in order, with and without the gyroscope | off body recognised, on body kept, delays, desk time counted as sitting |
 | Step detection | replay segments (UCI test, waist); the "count 100 steps" steps | detector run on 50 Hz acceleration; compared with the person's count and the hardware counter | steps per minute; error against 100 |
 
@@ -161,6 +163,44 @@ for thresholds 0.3–0.7: P1 98.6 % / 98.7 % to 99.8 % / 100.0 %, P2 95.4 % / 98
 is for pockets or trousers that hold the phone at another angle, which two people cannot show. Walking intensity is
 measured and shown but does not change the model.
 
+## Cross-dataset validation
+
+Does v2 work for people and phones it has never seen? Two public datasets with the phone in the trouser pocket,
+MotionSense (24 people, iPhone 6s) and the thigh position of RealWorld (15 people, Galaxy S4), and the two own
+recordings were evaluated with a plan registered before any result
+([`research/cross_dataset/PLAN.md`](../research/cross_dataset/PLAN.md)); full results in
+[`cross_dataset.md`](../ml/reports/cross_dataset.md), discussion in the [technical report](report/main.pdf).
+
+| Method (posture accuracy, mean over people [95 % interval]) | MotionSense | RealWorld | P1 / P2 |
+| --- | --- | --- | --- |
+| v1 (UCI waist model) | 75.4 % [69.6, 78.1] | 79.4 % [75.6, 81.6] | 81.8 % / 78.6 % |
+| v2, threshold 0.5, no adaptation | 95.9 % [92.0, 98.1] | 94.9 % [90.8, 97.7] | 99.8 % / 95.6 % |
+| v2 + personal calibration | 97.5 % [93.9, 99.2] | 95.0 % [90.9, 97.8] | 99.8 % / 95.8 % |
+| in-dataset logistic regression (leave one person out) | 98.4 % [95.5, 99.5] | 98.7 % [95.9, 99.5] | – |
+| in-dataset boosting (leave one person out) | 98.8 % [95.6, 99.7] | 95.4 % [90.8, 98.2] | – |
+
+- **v2 vs v1:** +20.5 and +15.5 points; significant after Holm correction on both datasets. Standing recall rises
+  from 6.2 % / 0.0 % to 99.9 % / 92.9 %.
+- **In-dataset references:** on MotionSense, boosting trained on the other people of the dataset is 2.9 points
+  [1.0, 6.6] above v2 and better for 18 of 24 people (uncorrected p = 0.017; Holm-corrected p = 0.068, not
+  significant after correction). On RealWorld, in-dataset logistic regression is 3.8 points [1.3, 8.0] above v2
+  (exploratory, uncorrected p = 0.029); in-dataset boosting reaches only 95.4 %, so these classifiers are references,
+  not upper bounds.
+- **Across datasets:** within MotionSense and RealWorld, a direct classifier on the 45 spec-v1 features is best
+  (98.4 % and 98.7 %); trained on another dataset it falls to 51.9–91.0 %. The two-stage design of v2 is slightly lower
+  within a dataset (95.9 % and 96.3 %) and stays at 95.8–97.7 % in every cross-dataset combination.
+- **Calibration:** +1.6 and +0.1 points (Holm-corrected p = 0.068 and 0.909). The interval of the MotionSense
+  difference excludes 0, but intervals are not corrected for multiple comparisons.
+- **Failures** (v2 below 90 %): four MotionSense people sit with a steep thigh angle (|cos| up to 0.82), and for two of
+  them the sitting angle in the calibration trial differed from the scored trials; one RealWorld phone lies across the
+  thigh (|cos| 0.35 standing and sitting); one person's lying is read as standing; RealWorld contains still stretches
+  in moving recordings (one 6.4-minute sitting stretch in a stairs recording).
+- **Further observations (exploratory):** a motion model trained on UCI HAR alone is better on RealWorld than the
+  shipped one (stairs recall +4.9 points), which may mean that the pocket windows of two people overfit the shipped
+  motion model; with the proximity reading unknown, the off-body rule fires on the quiet iPhone signal
+  (MotionSense 95.9 % → 93.6 %), so it depends on the device's noise level. A higher threshold and the
+  reference-direction calibration did better on these data; they are hypotheses for future work, not app changes.
+
 ## Phone on the desk
 
 ### Is the person still there?
@@ -258,10 +298,12 @@ after the last sign of life (13:58 → 15:58 at 2 h), the alarm 10 min and the c
 
 ## Limitations
 
-- **Two participants, one pocket protocol recording each** (about 40 min), two phones, two pairs of trousers. The
-  numbers show the size of the effects (model v1 does not work in a pocket; the thigh angle does), not confidence
-  intervals ([`activity_v2.md`](../ml/reports/activity_v2.md)). A credible before/after for personalisation would need
-  more sessions per person (other trousers, orientations, days).
+- **Scripted recordings.** The own data are two people with one pocket protocol recording each (about 40 min), two
+  phones, two pairs of trousers; the cross-dataset validation adds 39 people from two public datasets
+  ([`cross_dataset.md`](../ml/reports/cross_dataset.md)). All recordings follow a script, with one activity at a time
+  and no free-living days; in RealWorld the calibration windows come from the same recordings as the test windows,
+  which favours calibration. A credible before/after for personalisation would need more sessions per person (other
+  trousers, orientations, days).
 - **Front trouser pocket assumed.** A back pocket, a jacket or a bag do not have the thigh angle; there the proximity
   sensor may read near too, and the posture then comes from the angle of whatever holds the phone.
 - **P2's walking:** about one walking or stairs window in nine came out as STANDING
