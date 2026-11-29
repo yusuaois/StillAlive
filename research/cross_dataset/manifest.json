@@ -1,0 +1,970 @@
+{
+ "motionsense": {
+  "source": "https://github.com/mmalekzadeh/motion-sense",
+  "commit": "261cb0d60611a049ab38127738e42cc510ed50f4",
+  "files": {
+   "A_DeviceMotion_data.zip": {
+    "bytes": 73696396,
+    "sha256": "bc632abddbb1e92db31daa7b740710bc8f756f90febe385e6f1dc32ff8d92285"
+   },
+   "data_subjects_info.csv": {
+    "bytes": 385,
+    "sha256": "851a195377ca832ef3ecd78f33bfb639fe546c8f388f1da41bf90cc53fa8e946"
+   },
+   "README.md": {
+    "bytes": 15461,
+    "sha256": "4840ced4d2ef0f11272549c91eda0172ac06cf547d1855c376ba4f070b558367"
+   },
+   "LICENSE": {
+    "bytes": 1076,
+    "sha256": "48035d625af1c7646615541a37438e20127e52214ec832a19aec470d016733a4"
+   }
+  }
+ },
+ "realworld": {
+  "page": "https://www.uni-mannheim.de/dws/research/projects/activity-recognition/dataset/dataset-realworld/",
+  "source": "http://wifo5-14.informatik.uni-mannheim.de/sensor/dataset/realworld2016/realworld2016_dataset.zip",
+  "archive": {
+   "bytes": 3721016476,
+   "sha256": "e8da0fa3af3f9b21ed270813af3d6c8919216bdcde43d89bfe719eeaab5bc5e5"
+  },
+  "files": {
+   "proband1/acc_climbingdown_thigh.csv": {
+    "bytes": 1263350,
+    "sha256": "cd9a9ad263ad2e5ff2e9d04fa415c8285f147278f43733c117cd4c456368ffb0"
+   },
+   "proband1/acc_climbingup_thigh.csv": {
+    "bytes": 1649502,
+    "sha256": "115f34f1c16fdfbd2d03da79a3e69e05b44406dea51ad3f5e2125aac4e0c5460"
+   },
+   "proband1/acc_lying_thigh.csv": {
+    "bytes": 1547005,
+    "sha256": "e242435438c9dca78140822f1295909f29047529a78f9f742ff224bf60a9f127"
+   },
+   "proband1/acc_running_thigh.csv": {
+    "bytes": 1538742,
+    "sha256": "1869fa812219b5cacebc576a0da9ba4a232b16d2288308ecd62fd8bb139e3771"
+   },
+   "proband1/acc_sitting_thigh.csv": {
+    "bytes": 1620534,
+    "sha256": "c46777cc18d406bffe60359153d9ee8966b79a92b13821f86d84fb0314d787d2"
+   },
+   "proband1/acc_standing_thigh.csv": {
+    "bytes": 1609129,
+    "sha256": "6e245b655e2331c6b7845244fa7dfa3fbc4706d4a54f8430666450a62d23b249"
+   },
+   "proband1/acc_walking_thigh.csv": {
+    "bytes": 1602505,
+    "sha256": "7c6ca456bb7fa171bc041fa31ee857053dbe27ed51a45047dd99cd18c1385608"
+   },
+   "proband1/gyr_climbingdown_thigh.csv": {
+    "bytes": 1334299,
+    "sha256": "c59bec55b24d4542d09929678143dd821f96a516d2e3325f0f94a27d2ac92f5d"
+   },
+   "proband1/gyr_climbingup_thigh.csv": {
+    "bytes": 1728976,
+    "sha256": "ff959b6d87096f1783ef7d93b271ac450450b5203ff860ea11c9845dc4dbc212"
+   },
+   "proband1/gyr_lying_thigh.csv": {
+    "bytes": 1772220,
+    "sha256": "494fc9196a0fa8f8f11126a87b0376042fdb6918fc9f8232c15604653147bb13"
+   },
+   "proband1/gyr_running_thigh.csv": {
+    "bytes": 1589264,
+    "sha256": "1e17c35c3dd63ff82b6a1811c40f613edcf5c14fd373a547dc298fa612a3f5a6"
+   },
+   "proband1/gyr_sitting_thigh.csv": {
+    "bytes": 1841830,
+    "sha256": "33ca1266274c295acfa7a0583e16a9e37f89749856237d62ac181b7da84f9fe8"
+   },
+   "proband1/gyr_standing_thigh.csv": {
+    "bytes": 1790572,
+    "sha256": "0efba8a3ec84d719dc369f4cf5805bf22aef2fb5144cfd04ab9e57f4546f4e7a"
+   },
+   "proband1/gyr_walking_thigh.csv": {
+    "bytes": 1676555,
+    "sha256": "e737eb4ac52c3902ba7b022ac132d40ab42d42db4e5d64e79f7e22336acb9fa9"
+   },
+   "proband10/acc_climbingdown_thigh.csv": {
+    "bytes": 1097487,
+    "sha256": "f45ce148b1411ffbca5979bda8c3f2bdff8fb038f4cf2aa09334a865d312c8c8"
+   },
+   "proband10/acc_climbingup_thigh.csv": {
+    "bytes": 1156439,
+    "sha256": "d566ef7dece93eb549ad27c875b98fbd19e947e3f9b73d5d92554134ee65c5a0"
+   },
+   "proband10/acc_lying_thigh.csv": {
+    "bytes": 1606916,
+    "sha256": "2f5495a97c713e1f1b455414dbe64a8d7d3a03d3d591df9e268611a497a2fa70"
+   },
+   "proband10/acc_running_thigh.csv": {
+    "bytes": 1619783,
+    "sha256": "6b68b359e31d4bf95dafdacaf3123d5794b1c79490915f0d27cea0ddd2ef2743"
+   },
+   "proband10/acc_sitting_thigh.csv": {
+    "bytes": 1582730,
+    "sha256": "9f99c94a2886701c75d25afeef4d238ab8f6d70a3e9040bc11f7533bb01923b2"
+   },
+   "proband10/acc_standing_thigh.csv": {
+    "bytes": 1648520,
+    "sha256": "cec5f846f02845893488f03b411cd76db0b27e58674d9466abffab01cc705302"
+   },
+   "proband10/acc_walking_thigh.csv": {
+    "bytes": 1604516,
+    "sha256": "2fe298da0453ac1446c040e90c3c264152f94884ec5adbde6d01be4af250b229"
+   },
+   "proband10/gyr_climbingdown_thigh.csv": {
+    "bytes": 1136779,
+    "sha256": "ffc2f0dab58ed0dddd8a2d767257748cc327fb55226681019d7411030fabf6a4"
+   },
+   "proband10/gyr_climbingup_thigh.csv": {
+    "bytes": 1186674,
+    "sha256": "c8e51bd5f9dc839a971d8bf80428936d9f0fae1aa1ee93ea82d508b1dc5d20e8"
+   },
+   "proband10/gyr_lying_thigh.csv": {
+    "bytes": 1758367,
+    "sha256": "ec1aee07ab0057628023a25d5d7c0cef754f0cc60576727529ec09f3d3fd3cab"
+   },
+   "proband10/gyr_running_thigh.csv": {
+    "bytes": 1648086,
+    "sha256": "879845923d5294c35c592436c65b694b8467ca44ed5cb4b212234e1ee6bd17a8"
+   },
+   "proband10/gyr_sitting_thigh.csv": {
+    "bytes": 1781060,
+    "sha256": "c1a3adfc88a675312d155f789b5935bcdbcc6740763abc86737be866e5b13290"
+   },
+   "proband10/gyr_standing_thigh.csv": {
+    "bytes": 1808306,
+    "sha256": "1c75d57b143995299da0f1494f8a47ed4222e336de556e3365fec849b9a808bb"
+   },
+   "proband10/gyr_walking_thigh.csv": {
+    "bytes": 1654391,
+    "sha256": "b390630c4c53cb71b789976a5d0e1a4b9788062eeda11d5b54863c04d681a6b7"
+   },
+   "proband11/acc_climbingdown_thigh.csv": {
+    "bytes": 1252897,
+    "sha256": "462d3e0cac7916688a0f5a14e04c3c3bf8f10f6b119cbfbb88ab0f221fce5291"
+   },
+   "proband11/acc_climbingup_thigh.csv": {
+    "bytes": 1585213,
+    "sha256": "fefd055b87de8a3df14462c64f6f8f247cccffa320b344c48edd443c7dbb8328"
+   },
+   "proband11/acc_lying_thigh.csv": {
+    "bytes": 1664476,
+    "sha256": "b11d7a2c3ba0bff14fb6a100bd10711a32727af57f5a9f31a3ac6879ebdbe1a6"
+   },
+   "proband11/acc_running_thigh.csv": {
+    "bytes": 1566592,
+    "sha256": "5db22315bdefbd0681785fc55e2d9060d8d1f4a55b65970e1814d6edea8e37fb"
+   },
+   "proband11/acc_sitting_thigh.csv": {
+    "bytes": 1546793,
+    "sha256": "2cd46d558d32afeff37542ebcbd794c62ddaf788f33c2e484442998da9053efd"
+   },
+   "proband11/acc_standing_thigh.csv": {
+    "bytes": 1584772,
+    "sha256": "850c4b743dff5d73c41ccebd7c2a70e1d455b2a4f9d3bae4ae282ce5975abdfb"
+   },
+   "proband11/acc_walking_thigh.csv": {
+    "bytes": 1683523,
+    "sha256": "75b8696edd84de5fd149ef5553b0e807935dd4d78172ee8f75b9c3b42ec89e73"
+   },
+   "proband11/gyr_climbingdown_thigh.csv": {
+    "bytes": 1300829,
+    "sha256": "6c28d8e3076e30633a6e6a671cabbb7c13d98367a7a418676b0e5acd21b5c5dd"
+   },
+   "proband11/gyr_climbingup_thigh.csv": {
+    "bytes": 1643277,
+    "sha256": "fb8b57c1fa634e237e80ab0809f5949b909402f557e3e5dda79c5640afb22e32"
+   },
+   "proband11/gyr_lying_thigh.csv": {
+    "bytes": 1751770,
+    "sha256": "f8bc1f9658e6f689dbf3d8e293be3273bb3fa76779dd286b248a00c0dc596dbe"
+   },
+   "proband11/gyr_running_thigh.csv": {
+    "bytes": 1601059,
+    "sha256": "4bd2f7e64e9639b22e285786852aaddf6cc8038b7cbbaa0831b56fc2adff1846"
+   },
+   "proband11/gyr_sitting_thigh.csv": {
+    "bytes": 1742761,
+    "sha256": "1090e0ee29e318980bf2f6a81e6989aa7b82dcf7bd43faf87b1cda5b5cb92cd6"
+   },
+   "proband11/gyr_standing_thigh.csv": {
+    "bytes": 1741176,
+    "sha256": "dad2ea83fb15f34952213451d05670f8558efb3c0b816e088b108af21b77716f"
+   },
+   "proband11/gyr_walking_thigh.csv": {
+    "bytes": 1735912,
+    "sha256": "9a091f5574de795348f1a30354b3a70c842ab74820f18f7ce8ffa5cd563ad974"
+   },
+   "proband12/acc_climbingdown_thigh.csv": {
+    "bytes": 1221173,
+    "sha256": "91959891b39b2d28e6a0b899e049e121489d69186ea3ace7a47fc0aac5b955f2"
+   },
+   "proband12/acc_climbingup_thigh.csv": {
+    "bytes": 1404918,
+    "sha256": "09d71a33792606f047567605989ab7c2a006a09f31d7a091304b19f731b5db04"
+   },
+   "proband12/acc_lying_thigh.csv": {
+    "bytes": 1591245,
+    "sha256": "f2409c2000e8b668e8c02f4370ed60feb30fccc44b4be34bb4eb7e9805130abe"
+   },
+   "proband12/acc_running_thigh.csv": {
+    "bytes": 1556536,
+    "sha256": "7fef9ff8f909b86f327d34c33a9a055750086225006f3c910a6b7649609ede2c"
+   },
+   "proband12/acc_sitting_thigh.csv": {
+    "bytes": 1537877,
+    "sha256": "dfb09a149d64013c9af2e141375e7e7b76d29c9b4cd7ba04931dfaf7c9d71b11"
+   },
+   "proband12/acc_standing_thigh.csv": {
+    "bytes": 1536753,
+    "sha256": "ac951c551996aba6266a1c87e6025137eb0f9f2b02eeb27c5e52aaeb4be57e65"
+   },
+   "proband12/acc_walking_thigh.csv": {
+    "bytes": 1593493,
+    "sha256": "5d1f7c2d0c6451b6562802bdce8dc3d4f4533aaa60c7be861d6dcbf672df1633"
+   },
+   "proband12/gyr_climbingdown_thigh.csv": {
+    "bytes": 1273601,
+    "sha256": "0ac8ab946c216000d89d911370e52c691f2e98a4bb9e4c184fc654e8c76f58a9"
+   },
+   "proband12/gyr_climbingup_thigh.csv": {
+    "bytes": 1467709,
+    "sha256": "af2b501b3a1cce4be26ea447af7f755d432da09f0d0ad372e68dc007485360b1"
+   },
+   "proband12/gyr_lying_thigh.csv": {
+    "bytes": 1722071,
+    "sha256": "928932e0cab2c6e6a54f0a4e2f289805a07c034687df28ae8c772f51ad6129d6"
+   },
+   "proband12/gyr_running_thigh.csv": {
+    "bytes": 1595648,
+    "sha256": "b0cca2296708e70b673ec86ee3e30679d798a1d5f85677d12cad3b7898330e56"
+   },
+   "proband12/gyr_sitting_thigh.csv": {
+    "bytes": 1768731,
+    "sha256": "af1ee2deaffbc2184b2c59cd1a06f7d39b03b4b84f91f43d5996dbcc056ba264"
+   },
+   "proband12/gyr_standing_thigh.csv": {
+    "bytes": 1769938,
+    "sha256": "95d6b22a85eb54e0a0e0f5a0fe5bb31ebe396fdac28c34dfdfaab7e97cf069da"
+   },
+   "proband12/gyr_walking_thigh.csv": {
+    "bytes": 1659730,
+    "sha256": "b6d76ac3db1789ba3511bb958262bfe00910d02626ef73c02c4fe2aa18cd27f5"
+   },
+   "proband13/acc_climbingdown_thigh.csv": {
+    "bytes": 1096765,
+    "sha256": "8310f5ac4b8e235a65a9ada9c11fc566a4227024d7ae78da4b78bc50bddaa2c5"
+   },
+   "proband13/acc_climbingup_thigh.csv": {
+    "bytes": 1510138,
+    "sha256": "ae85bae9b859f9f35ee35de26fb23d76b5b1cd5ddd25338d9fd5a80a62572d1a"
+   },
+   "proband13/acc_lying_thigh.csv": {
+    "bytes": 1642216,
+    "sha256": "adb6f4eca9ff040bc8ef89779e0844c65f9080ff4d09191e13f150154e489a83"
+   },
+   "proband13/acc_running_thigh.csv": {
+    "bytes": 1550705,
+    "sha256": "77ae2ad1a29cdf18a8d5b21bb24c2bd480dbe7c97bac58ff3824146e202f3578"
+   },
+   "proband13/acc_sitting_thigh.csv": {
+    "bytes": 1589317,
+    "sha256": "0099399886e5cc39c8b2773149377ec3d0d3743d4ac4acfab5b258431034127a"
+   },
+   "proband13/acc_standing_thigh.csv": {
+    "bytes": 1714185,
+    "sha256": "56fb2d52d53d471aa293a6ba289f4fac656f6393a1725d8852beb03a2b5b6692"
+   },
+   "proband13/acc_walking_thigh.csv": {
+    "bytes": 1633328,
+    "sha256": "ee395315a7c0fcf2d3406b22b37b3b0cf412a7f601865c5c967dcbce96c24111"
+   },
+   "proband13/gyr_climbingdown_thigh.csv": {
+    "bytes": 1142182,
+    "sha256": "437e1d2403e91d0738e8089139336f8eb03e87134776412ca424c7186bdaa4df"
+   },
+   "proband13/gyr_climbingup_thigh.csv": {
+    "bytes": 1587281,
+    "sha256": "34a8256befa1514f8af4b08055428022a1eb1d6ff7f621de79c1e8649ee6cb8e"
+   },
+   "proband13/gyr_lying_thigh.csv": {
+    "bytes": 1740632,
+    "sha256": "b566884dd99399164d913ecb4c2758fbcfd1797a754e167150e8d6bdcc31ea20"
+   },
+   "proband13/gyr_running_thigh.csv": {
+    "bytes": 1589638,
+    "sha256": "72ff795d0be6b2dbccca030792b9a0da6b1e4cc1934143d0c80e99639a99611a"
+   },
+   "proband13/gyr_sitting_thigh.csv": {
+    "bytes": 1755237,
+    "sha256": "e39c43a5110ea46230aea2c419f0ca687c0a63335da3be9d2c20eb6d8dd46d8a"
+   },
+   "proband13/gyr_standing_thigh.csv": {
+    "bytes": 1918113,
+    "sha256": "6e00bc252806dd05f8a61806f71ff72dabf3484ed562e0f1efd8750c09e78c5f"
+   },
+   "proband13/gyr_walking_thigh.csv": {
+    "bytes": 1712460,
+    "sha256": "f79b516b75b224c3dc69ac0a69f4b67a9596757526026f7e08d78ed6fa2d27d6"
+   },
+   "proband14/acc_climbingdown_1_thigh.csv": {
+    "bytes": 363416,
+    "sha256": "c58f78f41af6b3960b3b463b82cf842c059956e3e7aea2d0491d44030a1ffa4c"
+   },
+   "proband14/acc_climbingdown_2_thigh.csv": {
+    "bytes": 339177,
+    "sha256": "ba598e7ecec70f37f94fe35f1f12cb84de051f92aa28ab23232267ac0f2185c0"
+   },
+   "proband14/acc_climbingdown_3_thigh.csv": {
+    "bytes": 341684,
+    "sha256": "5b80d07cb1a57dc882fc32d3fca20d15fda79b40b4ddc16eae7c3dc69689437b"
+   },
+   "proband14/acc_climbingup_1_thigh.csv": {
+    "bytes": 579068,
+    "sha256": "f7f4d0d79381dfa94c7fac911960cea3135f977e01bd27b589c0ecc6de80a2cc"
+   },
+   "proband14/acc_climbingup_2_thigh.csv": {
+    "bytes": 491969,
+    "sha256": "1aeb4d03e7e1d2c4d7df2f677f39383bdd2d4b35fcdc9f3986df0e0baa6c9d12"
+   },
+   "proband14/acc_climbingup_3_thigh.csv": {
+    "bytes": 479201,
+    "sha256": "62024f67570c384674e4cdf00c715f608595f4865edc1b84c55aa9c40ef81564"
+   },
+   "proband14/acc_lying_thigh.csv": {
+    "bytes": 1625937,
+    "sha256": "f5117d64c0ec9015e135763c6c495359e7b9bbd7884423392601980306e281a2"
+   },
+   "proband14/acc_running_thigh.csv": {
+    "bytes": 1555442,
+    "sha256": "75025fb4c88437ecac0711567189302bd2d4f0b416401815cb605819ab98041a"
+   },
+   "proband14/acc_sitting_thigh.csv": {
+    "bytes": 1610750,
+    "sha256": "59191aaa2ccf800418f4951c8250e785c7a486d5bae29a7caab563038d191063"
+   },
+   "proband14/acc_standing_thigh.csv": {
+    "bytes": 1587197,
+    "sha256": "81c365d04c7bb45393c59a5c1019400f142cb141ea7af5189f8fc5c068871ad4"
+   },
+   "proband14/acc_walking_thigh.csv": {
+    "bytes": 1685657,
+    "sha256": "e6743d113973cc673aa76aa1ad0127da570cbf79fb130f5f4e60182d5f7b740e"
+   },
+   "proband14/gyr_climbingdown_1_thigh.csv": {
+    "bytes": 372241,
+    "sha256": "72cbf241895df27050bf993e6f661679401c47f46cc8c723a20c0273b072b313"
+   },
+   "proband14/gyr_climbingdown_2_thigh.csv": {
+    "bytes": 347487,
+    "sha256": "6aa3d0f652960c60c077574422014f4cf137080a29e3649bc19f02cc9e907bd5"
+   },
+   "proband14/gyr_climbingdown_3_thigh.csv": {
+    "bytes": 349964,
+    "sha256": "edcfae2982c6e6abb956c6a3e47f5cf91bbf32dea56904ac5c8af4b38ef2a37c"
+   },
+   "proband14/gyr_climbingup_1_thigh.csv": {
+    "bytes": 598746,
+    "sha256": "88e434a5f104a4c371d8c8cbaa88b6164eb4a037f9174ca49d8a8c9845cb9a8d"
+   },
+   "proband14/gyr_climbingup_2_thigh.csv": {
+    "bytes": 507892,
+    "sha256": "976bb957d454298817eba48cf149a64ef6eeb7be3353faaac950912988cd357a"
+   },
+   "proband14/gyr_climbingup_3_thigh.csv": {
+    "bytes": 493640,
+    "sha256": "c0edbc0bbb142a2c6eca55ff0bd9f36d76c5a2622e14b2d3ad7e9901cc6dd56d"
+   },
+   "proband14/gyr_lying_thigh.csv": {
+    "bytes": 1762493,
+    "sha256": "7ba7b7a477191a72e63aeff3b9b774e4b8c26a4626ca9965e4c8e9134ab9fc87"
+   },
+   "proband14/gyr_running_thigh.csv": {
+    "bytes": 1567173,
+    "sha256": "9f683e3841dd7fb196a3c44efb8a538f41c50cc51a5b89c44caddb4c05ab2e57"
+   },
+   "proband14/gyr_sitting_thigh.csv": {
+    "bytes": 1784908,
+    "sha256": "17308658b3f17049c1509bb7007ff5739dad3057d5bbe0243315961cf797a7f3"
+   },
+   "proband14/gyr_standing_thigh.csv": {
+    "bytes": 1748171,
+    "sha256": "1546180ca536db1d10403c0f48f05dbb2f36799fa55a6ebec555fdb656af88cd"
+   },
+   "proband14/gyr_walking_thigh.csv": {
+    "bytes": 1737807,
+    "sha256": "f3bbb2ad66cfcd2da9cb69e960926b3a03a428e223c459384d24d7ded1345701"
+   },
+   "proband15/acc_climbingdown_thigh.csv": {
+    "bytes": 1245753,
+    "sha256": "9603363301aecda391d7957ec716ae45ad6fb8bc65402325c0992a66d58b4f37"
+   },
+   "proband15/acc_climbingup_thigh.csv": {
+    "bytes": 1425903,
+    "sha256": "80b7944190049e572dccaa538fb2bd6f3235e278a2da5ea4ea54da3e0900c145"
+   },
+   "proband15/acc_lying_thigh.csv": {
+    "bytes": 1624736,
+    "sha256": "4861a09ce8dfeb26b96681cf79fb7b03fa29ad7951597bb85fc4b19bda2d4319"
+   },
+   "proband15/acc_running_thigh.csv": {
+    "bytes": 1669705,
+    "sha256": "c20e03659466a5c2131f933308555eff51410971bd8381f8da742d032036efc1"
+   },
+   "proband15/acc_sitting_thigh.csv": {
+    "bytes": 1551001,
+    "sha256": "ab99ecb646a283c8c9addae8d2e39422fd619e7a7e3d7921b3fb936b066a081f"
+   },
+   "proband15/acc_standing_thigh.csv": {
+    "bytes": 1513317,
+    "sha256": "befdad158da4a71f7d12970ae02c25ddb0378a33712f4518082999d68f9b2e46"
+   },
+   "proband15/acc_walking_thigh.csv": {
+    "bytes": 1622352,
+    "sha256": "f5b5ba6f4bf35f0826523fa5008e94afc374d2eecfe9f7a0520da55e31aff6cc"
+   },
+   "proband15/gyr_climbingdown_thigh.csv": {
+    "bytes": 1353940,
+    "sha256": "3f0ecb3ed6d5d52f4b90d53b2ab4ee6cdb3ec0cdfd64282dac7ae57c1a589c59"
+   },
+   "proband15/gyr_climbingup_thigh.csv": {
+    "bytes": 1542493,
+    "sha256": "dce52724b611ef9fb3ae7429e74c164da6c825f8dd856704bc18949d27316c4a"
+   },
+   "proband15/gyr_lying_thigh.csv": {
+    "bytes": 1793514,
+    "sha256": "1e005f9f3c37dedbb5795604287fbe67bc93f4de3f16880bab5ef8ef5408e61a"
+   },
+   "proband15/gyr_running_thigh.csv": {
+    "bytes": 1765936,
+    "sha256": "5c698a17e4d33ddb646aa372c54dbc721512f64df58cb0e50ab8b5c8f46de154"
+   },
+   "proband15/gyr_sitting_thigh.csv": {
+    "bytes": 1759539,
+    "sha256": "f5ba4d11c52560d2a9722e5bfc21d8afcb064282cb7fe62256aeb37f30bc33a6"
+   },
+   "proband15/gyr_standing_thigh.csv": {
+    "bytes": 1744273,
+    "sha256": "a12a9b34edb30d6b26c3c5ded1f987100d8d4b7180d4ffaf5582fbb0caf17ce4"
+   },
+   "proband15/gyr_walking_thigh.csv": {
+    "bytes": 1758396,
+    "sha256": "c6f68aed737dee096355a937c693e1a98253297b350538d000a647f95e8411f6"
+   },
+   "proband2/acc_climbingdown_thigh.csv": {
+    "bytes": 1236571,
+    "sha256": "bc4e12c9a4b81b8d86473a80bc48c7430ef86852b5b18b65e6086ccfcfbe6c75"
+   },
+   "proband2/acc_climbingup_thigh.csv": {
+    "bytes": 1256566,
+    "sha256": "149e00be21a4102eb79273c721eb81a68fb39f3dbea401e7386487407698ba05"
+   },
+   "proband2/acc_lying_thigh.csv": {
+    "bytes": 1546995,
+    "sha256": "114de48cce4497fed1fb4a6231ceb10fb19ac7e047f2744854d991d1e6e6b492"
+   },
+   "proband2/acc_running_thigh.csv": {
+    "bytes": 1538212,
+    "sha256": "4ca6823058f0b375fdad306fc99dfde2cd79fb22b140364641b8ca7516194ec7"
+   },
+   "proband2/acc_sitting_thigh.csv": {
+    "bytes": 1504984,
+    "sha256": "0c00631feb92a4e4951a4eaab66b83299d65da3e2d93fc9e5ef908bc579c8ec6"
+   },
+   "proband2/acc_standing_thigh.csv": {
+    "bytes": 1528311,
+    "sha256": "ca9404745e808a40c087c63789a205ad32834065e29c770cb7bf3912d823b821"
+   },
+   "proband2/acc_walking_thigh.csv": {
+    "bytes": 1539631,
+    "sha256": "91d5e4701a3b652823355c0b1ed1321939733e5a055aaa8f8eeb015adb1ac05e"
+   },
+   "proband2/gyr_climbingdown_thigh.csv": {
+    "bytes": 1286358,
+    "sha256": "becf261eace05f5356adb7e077abc30ba8219a0e2d0a902ef0e09997044a52f0"
+   },
+   "proband2/gyr_climbingup_thigh.csv": {
+    "bytes": 1302111,
+    "sha256": "b4df090ad5160088453c594910df940c0730c2ebf401322345619c33e2d95266"
+   },
+   "proband2/gyr_lying_thigh.csv": {
+    "bytes": 1712680,
+    "sha256": "243d48b68aaa09b1f5c595f4f8f423d3768c71c3b9920d24ce677b8bf661464c"
+   },
+   "proband2/gyr_running_thigh.csv": {
+    "bytes": 1576377,
+    "sha256": "7dc6dd0e54f991517532901614c8350e32046a87f3395a821d0fbbf60c57b056"
+   },
+   "proband2/gyr_sitting_thigh.csv": {
+    "bytes": 1689069,
+    "sha256": "837669cdb79e996d24b1996907c51e9b01af490837154c9d8ce5b74b0dd70b8e"
+   },
+   "proband2/gyr_standing_thigh.csv": {
+    "bytes": 1683452,
+    "sha256": "af66e390bc0bc4c418ea016cff9bcd13f3f53ad6ae1d8605e0af8e79d4a53d91"
+   },
+   "proband2/gyr_walking_thigh.csv": {
+    "bytes": 1591304,
+    "sha256": "f672ab873bc1f42e8249fe67d2922b3abc64b34b4389c8477f92c8f90d39f7bf"
+   },
+   "proband3/acc_climbingdown_thigh.csv": {
+    "bytes": 1388376,
+    "sha256": "bf303300f716fef881eb57f2e596769116493c5386fe54f35e43d1d8b8d646e1"
+   },
+   "proband3/acc_climbingup_thigh.csv": {
+    "bytes": 1483758,
+    "sha256": "98e94368d0c850386b1f9a36ecbb53b53ee736c891cb7cb85ba7ff992a6114c8"
+   },
+   "proband3/acc_lying_thigh.csv": {
+    "bytes": 1647901,
+    "sha256": "0781d5482fb76bdeac026087b23cef22140964b7300bb819f8dcb88f2e84787b"
+   },
+   "proband3/acc_running_thigh.csv": {
+    "bytes": 1908187,
+    "sha256": "d30ce6c79127b445845d3ef3118f6034c9039a951123afbb78d64e5a6700eb6e"
+   },
+   "proband3/acc_sitting_thigh.csv": {
+    "bytes": 1572337,
+    "sha256": "14c4039a9014a82553e67c2ee449ca0ceb2ffeec945f6a21bd59586dd928d572"
+   },
+   "proband3/acc_standing_thigh.csv": {
+    "bytes": 1542254,
+    "sha256": "449e0cdc25caefc8d50664a0c3dadfcb10e990e91ae1780f8296071a5ab61625"
+   },
+   "proband3/acc_walking_thigh.csv": {
+    "bytes": 1715559,
+    "sha256": "afc7f4d008c797f83a39359765326a785cd1fa7848e98d0d0d13a4e977ddae0b"
+   },
+   "proband3/gyr_climbingdown_thigh.csv": {
+    "bytes": 1454750,
+    "sha256": "efd6dad71fbd338b2c94a15518281061e419e39c2e8789b630c29e93562b12be"
+   },
+   "proband3/gyr_climbingup_thigh.csv": {
+    "bytes": 1541347,
+    "sha256": "d132c56cf93d112a2e28415038863eb4b54c85c4edf0e9e6a57b1564e5951d99"
+   },
+   "proband3/gyr_lying_thigh.csv": {
+    "bytes": 1723031,
+    "sha256": "1370e181d9572736483395bf92b74c14fd804e286f78b234a44d135638b5e9d7"
+   },
+   "proband3/gyr_running_thigh.csv": {
+    "bytes": 1991258,
+    "sha256": "21f0869d7ed4b5e5410b86047cf2c076ecacec387ae73ab9682ebe04d3f82915"
+   },
+   "proband3/gyr_sitting_thigh.csv": {
+    "bytes": 1809812,
+    "sha256": "02c844f4af067dadbc72834e462394323bf0dd7eb1fd0ced7f74c4867658ebd1"
+   },
+   "proband3/gyr_standing_thigh.csv": {
+    "bytes": 1712850,
+    "sha256": "dbd85bd0c26bd43a4b649e20c41c586ec380493c005d83a707b8e300c9effb1b"
+   },
+   "proband3/gyr_walking_thigh.csv": {
+    "bytes": 1782527,
+    "sha256": "e260329fdf45a4125d26f2f66fabc590cdd4564fc53ea2cdde855c4d23af4620"
+   },
+   "proband4/acc_climbingdown_1_thigh.csv": {
+    "bytes": 548735,
+    "sha256": "96d5a8aa887261ef948cd1db601ebda3ca506416e9364726e0b124fc09887b68"
+   },
+   "proband4/acc_climbingdown_2_thigh.csv": {
+    "bytes": 559318,
+    "sha256": "f15859ae6562a01b2c15cf930d88f406d868aaae1b2546d6aea5e4cc037b64b8"
+   },
+   "proband4/acc_climbingdown_3_thigh.csv": {
+    "bytes": 598436,
+    "sha256": "4fe922d0cc2a5d26f66331c362fd917374699fb10a7b7c9abe7addf81153cce7"
+   },
+   "proband4/acc_climbingup_1_thigh.csv": {
+    "bytes": 584453,
+    "sha256": "53f7c291fa7536d9862448e1497652de2ec136aed6cd4d29909a37e9d0b27188"
+   },
+   "proband4/acc_climbingup_2_thigh.csv": {
+    "bytes": 706913,
+    "sha256": "17e938d68bb025c98b4b93edfa3537e283bfa7cfe6ae3fcac2a074ecbc6deee0"
+   },
+   "proband4/acc_climbingup_3_thigh.csv": {
+    "bytes": 653645,
+    "sha256": "6efa21edc3ad0bb94f45d24985ff3f05d8195839889491286a9ee1585ac79997"
+   },
+   "proband4/acc_lying_thigh.csv": {
+    "bytes": 1712975,
+    "sha256": "a4e987d8fb86b10ead35d7480153b5f90531e93ae76d185774017a29e811a12c"
+   },
+   "proband4/acc_running_thigh.csv": {
+    "bytes": 2616529,
+    "sha256": "919a5934e27ea6559e9de872499549d1404c36268141e845993c2528e508ae87"
+   },
+   "proband4/acc_sitting_thigh.csv": {
+    "bytes": 1594802,
+    "sha256": "d78e157090ba93ed9ab4f4e3a662b908ac73e6793e8d6c04d40bf4aefe81d398"
+   },
+   "proband4/acc_standing_thigh.csv": {
+    "bytes": 1545798,
+    "sha256": "daa661bf7e139f6081baa867fa2f26990c0ec6c3c4d340a7935601a1d546008f"
+   },
+   "proband4/acc_walking_thigh.csv": {
+    "bytes": 1558741,
+    "sha256": "d301818630601a001c1076d17d6e75cf953b54344377e0194bafd8ac0fe9f899"
+   },
+   "proband4/gyr_climbingdown_1_thigh.csv": {
+    "bytes": 574215,
+    "sha256": "7565686578240d6f1e2d47cd8ade1c6672db3d8a0eec92ffbe58ecb37da41a31"
+   },
+   "proband4/gyr_climbingdown_2_thigh.csv": {
+    "bytes": 586841,
+    "sha256": "d1e025b4695328fdfd01ed648df67522bb6cb6149aae7f63cf67152c33489173"
+   },
+   "proband4/gyr_climbingdown_3_thigh.csv": {
+    "bytes": 629616,
+    "sha256": "2b8fb2d3ed34c209a46bacf79816cb3944ad31aeba43c01760cabc6f8c0a6d43"
+   },
+   "proband4/gyr_climbingup_1_thigh.csv": {
+    "bytes": 604729,
+    "sha256": "322528bfdb3884d4d1cd7435f63c2eeb4d0dc2f98e812253a34b28500c07b68b"
+   },
+   "proband4/gyr_climbingup_2_thigh.csv": {
+    "bytes": 733899,
+    "sha256": "aaafe593e740e71b57cc88cc0ec6f3ea4e52f847204183140b02f186d6683419"
+   },
+   "proband4/gyr_climbingup_3_thigh.csv": {
+    "bytes": 677403,
+    "sha256": "932a6fd08f7dfa8401f0a76b6e065fc4d685c7962550047607109795f22cebe5"
+   },
+   "proband4/gyr_lying_thigh.csv": {
+    "bytes": 1883751,
+    "sha256": "845ae2bb164675918079882117d43b7d837e380e9d92216df5d8e0817f19038d"
+   },
+   "proband4/gyr_running_thigh.csv": {
+    "bytes": 2819130,
+    "sha256": "d251b5fa59ece2df3c2d334dbc287a61cfafa6413a95dfbbd677be3c42675ac6"
+   },
+   "proband4/gyr_sitting_thigh.csv": {
+    "bytes": 1765029,
+    "sha256": "0ad93d91669761552f77118e77c8a0b615e38ba2e8a08f73d409d1b390db4d34"
+   },
+   "proband4/gyr_standing_thigh.csv": {
+    "bytes": 1697179,
+    "sha256": "1bc7f659f18bdd457c39ac56b5eac4ef9d25f73613e6e375e47cac1a7ed91dc3"
+   },
+   "proband4/gyr_walking_thigh.csv": {
+    "bytes": 1613398,
+    "sha256": "0bff0f2ec4261024098bd7d324045708049b68eade50ac2deaa0fcb0d578a605"
+   },
+   "proband5/acc_climbingdown_thigh.csv": {
+    "bytes": 1257473,
+    "sha256": "e361f5549c64ef1163aea7569fd6d7b8ab87712e507e87899574748d69ce7055"
+   },
+   "proband5/acc_climbingup_thigh.csv": {
+    "bytes": 1509338,
+    "sha256": "4d079195a775e6b72e94ca800e55c27a83918a3216080762ceb7f74cd58648ff"
+   },
+   "proband5/acc_lying_thigh.csv": {
+    "bytes": 1680573,
+    "sha256": "c22dd1eaed30bc2093e3888812eca4a3f4a200a90605bcc427d89324e1897319"
+   },
+   "proband5/acc_running_thigh.csv": {
+    "bytes": 2782165,
+    "sha256": "9daa61c1cf3a9f953ccc4d20245ef29b41cf032702eb15f4a4a3099942a342fc"
+   },
+   "proband5/acc_sitting_thigh.csv": {
+    "bytes": 1625532,
+    "sha256": "e435ef320dd456c8921c75b7add667871e291d1a5711891ee2bb8fa536e29395"
+   },
+   "proband5/acc_standing_thigh.csv": {
+    "bytes": 1492996,
+    "sha256": "7e24efe395cbf6147e62338feeb94a60ca7e42bdfb64d1e2be62848fc6ab541d"
+   },
+   "proband5/acc_walking_thigh.csv": {
+    "bytes": 1739374,
+    "sha256": "305a983f017468798b56d38dbd74daa39b778d84df9fb433a642179bba6f770d"
+   },
+   "proband5/gyr_climbingdown_thigh.csv": {
+    "bytes": 1323565,
+    "sha256": "807ab2bbf387980cb256a29fe0097d7f3025439e2d26c25e74862bd9a8e740f7"
+   },
+   "proband5/gyr_climbingup_thigh.csv": {
+    "bytes": 1599480,
+    "sha256": "1eafa8d9f672ccc36f47799f711c405fcb319645ff43d15f598552fc2c7aeab2"
+   },
+   "proband5/gyr_lying_thigh.csv": {
+    "bytes": 1907347,
+    "sha256": "045245955ca2d09beecd393733a63cd57661d2ca19c2eae18f2a393dbb00f4aa"
+   },
+   "proband5/gyr_running_thigh.csv": {
+    "bytes": 2948348,
+    "sha256": "f4d44323a1446a0d74231c92fbba55ed0d8b2832a55697d3dc503fc1c6151421"
+   },
+   "proband5/gyr_sitting_thigh.csv": {
+    "bytes": 1822958,
+    "sha256": "dbf80477d91d009e3cb7abf924cf03f766b1e35186c6367ee425a3f7dfad4905"
+   },
+   "proband5/gyr_standing_thigh.csv": {
+    "bytes": 1636285,
+    "sha256": "2f0c600308e76526e00b6c7361d4ce7b5c1db5f60372f75d72a3cd61f77df8e1"
+   },
+   "proband5/gyr_walking_thigh.csv": {
+    "bytes": 1813038,
+    "sha256": "22c581ff8dce4b20aac19c2d8ba45993f26371fc6060bff85ba7d5a4ec585981"
+   },
+   "proband6/acc_climbingdown_thigh.csv": {
+    "bytes": 1241350,
+    "sha256": "6e552fbea500d89ced0f1da0998c33c5dda4b6fd8c42b80bcb94c52dbf921b48"
+   },
+   "proband6/acc_climbingup_thigh.csv": {
+    "bytes": 1310300,
+    "sha256": "aab7fe551cfc5cb1274d41af2678726dc8ee37734e627bfc8801f348918d7c55"
+   },
+   "proband6/acc_lying_thigh.csv": {
+    "bytes": 1592885,
+    "sha256": "4bd40741fd9c9b937b820c8ee7377436934643fc9fc74f3d7db7fda72d9cd6eb"
+   },
+   "proband6/acc_running_thigh.csv": {
+    "bytes": 1683172,
+    "sha256": "426773ad2a8de8c4e998ae594d5029a1e9453fd2e5c241ade4eff55dbad60695"
+   },
+   "proband6/acc_sitting_thigh.csv": {
+    "bytes": 1668657,
+    "sha256": "089819a2d87d3ee526fafccf45c79d743a391defc5389198bb05a5d584bd19f0"
+   },
+   "proband6/acc_standing_thigh.csv": {
+    "bytes": 1626825,
+    "sha256": "8f50d9130c3aa9986b1ea11731a01b8518618ad7430e1725b8513eeb156d2f4f"
+   },
+   "proband6/acc_walking_thigh.csv": {
+    "bytes": 1592598,
+    "sha256": "efe1bc01b95f3f7dc03bf7bebc8606c8fc546688da3414e2abe4256028f585cc"
+   },
+   "proband6/gyr_climbingdown_thigh.csv": {
+    "bytes": 1284060,
+    "sha256": "abf7fd3b12bbf3a3f76d6cba37b813424e299e021e0b1d6a478b44cbc3fe36d4"
+   },
+   "proband6/gyr_climbingup_thigh.csv": {
+    "bytes": 1343179,
+    "sha256": "a7cc6288335f07f3e1fde5706f7a42d94a45ef402762888b481ba7708d149da2"
+   },
+   "proband6/gyr_lying_thigh.csv": {
+    "bytes": 1845836,
+    "sha256": "a3232b8a1a91f0da86794f4a4d3f5be29701ddcfac9269844da95c010da30163"
+   },
+   "proband6/gyr_running_thigh.csv": {
+    "bytes": 1707953,
+    "sha256": "3dbed07da402b45ccfd2937c3fe72f5fab7addf8d2152581cccb7bce9c404a46"
+   },
+   "proband6/gyr_sitting_thigh.csv": {
+    "bytes": 1860914,
+    "sha256": "a7d1e0a737fc54327312aa3ec080aa563c05c01af6b750f9a06953cdfed1dda4"
+   },
+   "proband6/gyr_standing_thigh.csv": {
+    "bytes": 1758250,
+    "sha256": "f5e3f06a40fd17b63bde30aac6b4765e0fa7538cd74656d008e4239f22a0cf38"
+   },
+   "proband6/gyr_walking_thigh.csv": {
+    "bytes": 1647593,
+    "sha256": "aab38b6b4e6e1d9f3d1d18916e21c7fce16b87415691d969ee9ff0dfe97cbfd4"
+   },
+   "proband7/acc_climbingdown_1_thigh.csv": {
+    "bytes": 477111,
+    "sha256": "97bcfd6af8d601287c4142306cc201f4a400f976d6751a993373ade640e12b21"
+   },
+   "proband7/acc_climbingdown_2_thigh.csv": {
+    "bytes": 495631,
+    "sha256": "a4fe148eb82bb3fdf79205563bef9e680fbf6ffb907eea8caae3e2f335397bf8"
+   },
+   "proband7/acc_climbingdown_3_thigh.csv": {
+    "bytes": 450882,
+    "sha256": "72d1c4f4bd57dc17e76798ba1ab8ca967c1f3e2f560461b1198c2b41746f9778"
+   },
+   "proband7/acc_climbingup_1_thigh.csv": {
+    "bytes": 556775,
+    "sha256": "a4f44fa164f4d8fd2431237901cbcfc8b2bad2c0da61bbc630f27c8ee99da146"
+   },
+   "proband7/acc_climbingup_2_thigh.csv": {
+    "bytes": 518645,
+    "sha256": "86f3a63a8b6989445e1622fefb5ac7cc5f3e2bdc36363c63ed8682145fc0ecfa"
+   },
+   "proband7/acc_climbingup_3_thigh.csv": {
+    "bytes": 506967,
+    "sha256": "5d6e759c893f8114e976c2ed2f2c2bb4b59c7cb8e774883231ca5a5159253fcc"
+   },
+   "proband7/acc_lying_thigh.csv": {
+    "bytes": 1608722,
+    "sha256": "d2dbcbd8561db478508bf5f565136fd05d8358cf2581deed3bc370dee3530319"
+   },
+   "proband7/acc_running_thigh.csv": {
+    "bytes": 1850236,
+    "sha256": "a20e6d03061660f0ba423c8fefe22a58ae9ee5c6034910ac7862a37f3a7d9730"
+   },
+   "proband7/acc_sitting_thigh.csv": {
+    "bytes": 1632153,
+    "sha256": "63415a745f5786325109b28dca0ae352b1808333d77e3dc1a887d9e9dfd1643d"
+   },
+   "proband7/acc_standing_thigh.csv": {
+    "bytes": 1654073,
+    "sha256": "72e45aa0a354530df99b0714140cdbf59362e02c9257fdd1c2ebf003532be963"
+   },
+   "proband7/acc_walking_thigh.csv": {
+    "bytes": 1555760,
+    "sha256": "9e998aa92a1420d4324c24f830f57f83513afdcdfdc01033ee6f5e27b34c9275"
+   },
+   "proband7/gyr_climbingdown_1_thigh.csv": {
+    "bytes": 500621,
+    "sha256": "480a0af07e73914e3d9c19741c5cc6c8f6f17c449f2584804365760bc2fd2477"
+   },
+   "proband7/gyr_climbingdown_2_thigh.csv": {
+    "bytes": 522270,
+    "sha256": "2cb13ad7b7de412019fe1d1ff6742f0b7c6a58e3c2c491979abe9b81d00ec215"
+   },
+   "proband7/gyr_climbingdown_3_thigh.csv": {
+    "bytes": 473805,
+    "sha256": "ee4e56fa5bb29d1a73880f15212813de65f6c1681175b79d85800aa92cb19f43"
+   },
+   "proband7/gyr_climbingup_1_thigh.csv": {
+    "bytes": 580010,
+    "sha256": "ce63f9e5dd4fa15c0bbc576044975ebb549b86281b6ffcb8cfc2bbe6bd2646c1"
+   },
+   "proband7/gyr_climbingup_2_thigh.csv": {
+    "bytes": 537545,
+    "sha256": "4e1365ca20bb67f30bee1d0330c92ce0456a000c55bd40b9adf76aaf22dc11b7"
+   },
+   "proband7/gyr_climbingup_3_thigh.csv": {
+    "bytes": 525765,
+    "sha256": "f3f6f1755bd4fd50ef48b446c9cd5bec11199552cc3b8bcf32cabf3af8206df5"
+   },
+   "proband7/gyr_lying_thigh.csv": {
+    "bytes": 1840654,
+    "sha256": "908c32b7ac3575271957bd31f827168623df27d118222b6852a09280e483a4a0"
+   },
+   "proband7/gyr_running_thigh.csv": {
+    "bytes": 1922272,
+    "sha256": "5d43b04bcee3c06970e190ef61841e730865989193b79bb917fc96775b88a1da"
+   },
+   "proband7/gyr_sitting_thigh.csv": {
+    "bytes": 1811963,
+    "sha256": "4dc213633f66343e1b81b21c82af4d88bc9467f8157a03616f0ff950cdab68fa"
+   },
+   "proband7/gyr_standing_thigh.csv": {
+    "bytes": 1825367,
+    "sha256": "622ca5cbe923c8987cd809b704e041f555337e52ec035c06574e9e5600666beb"
+   },
+   "proband7/gyr_walking_thigh.csv": {
+    "bytes": 1613698,
+    "sha256": "77ff911d2d0f5b3daf632d26cd1e72de997fdd37f1d054fae879bdcde5f98274"
+   },
+   "proband8/acc_climbingdown_thigh.csv": {
+    "bytes": 1101126,
+    "sha256": "16260067f474027ed756b63195d3c2a26f7b1ddd16d2d223445c9eb30a8aa591"
+   },
+   "proband8/acc_climbingup_thigh.csv": {
+    "bytes": 2906251,
+    "sha256": "7692fe94a17ac1107dae039b565da0b63e6ca9fb92e1ec2ba9d16b609a72dc93"
+   },
+   "proband8/acc_lying_thigh.csv": {
+    "bytes": 1596356,
+    "sha256": "7173ed673bc84c823aca1493fd9ce562de0c99a26b6e56f64c28dafe400cb8ae"
+   },
+   "proband8/acc_running_thigh.csv": {
+    "bytes": 1543806,
+    "sha256": "f37d90d16bbac1dd298294ab7415c30aa41c2e703a810abc714fdfa9d4b6ec5f"
+   },
+   "proband8/acc_sitting_thigh.csv": {
+    "bytes": 1652723,
+    "sha256": "132758f577daa99164c28f77fa8509b88fa7a911f60f280f2011e13921facab7"
+   },
+   "proband8/acc_standing_thigh.csv": {
+    "bytes": 1628781,
+    "sha256": "1e69bdfe01f1ff37b7776c9bac672fbc60c429c208007d296738d64c75bb50be"
+   },
+   "proband8/acc_walking_thigh.csv": {
+    "bytes": 1660767,
+    "sha256": "1cb12c237e4a1e383865d1319ad71be37fd0f906271341326b1f10b1a68c4128"
+   },
+   "proband8/gyr_climbingdown_thigh.csv": {
+    "bytes": 1150245,
+    "sha256": "4dbd946b2c1749d2064aadc086220b47a4a12282443e9dfa7895399187503f71"
+   },
+   "proband8/gyr_climbingup_thigh.csv": {
+    "bytes": 3133303,
+    "sha256": "f489b3cb28c49a537db90cfe718496e206266aa7eca9c4fe2443418c369f155f"
+   },
+   "proband8/gyr_lying_thigh.csv": {
+    "bytes": 1786566,
+    "sha256": "e5491f7474ec150cd1a4d1c405eca8d0db5844d1cf56844d0052b4e43abbeed5"
+   },
+   "proband8/gyr_running_thigh.csv": {
+    "bytes": 1595827,
+    "sha256": "140c2ef0618d7010d92ff3e7d64e15be5b8d152d2a186fdc937d6a784a6c77e1"
+   },
+   "proband8/gyr_sitting_thigh.csv": {
+    "bytes": 1823223,
+    "sha256": "0dcbdbf045d3c7692e85048663a04fb28b59174dba260241ae96c279d65a9936"
+   },
+   "proband8/gyr_standing_thigh.csv": {
+    "bytes": 1783986,
+    "sha256": "770f96ca2c0b926d3072da0a2244986feae01ed30a209a6aa3d9da01daed299f"
+   },
+   "proband8/gyr_walking_thigh.csv": {
+    "bytes": 1715044,
+    "sha256": "c092146af60a850f5ac15373a8632cbacd27047672fb6defabc37bf9b4c3b979"
+   },
+   "proband9/acc_climbingdown_thigh.csv": {
+    "bytes": 1259785,
+    "sha256": "5b9894f9aa736f96adb8f303027cc18ba387e68e4ff73cb0f0ae279184c2de28"
+   },
+   "proband9/acc_climbingup_thigh.csv": {
+    "bytes": 1384935,
+    "sha256": "3b5ccb047fb718af6c8e8390cae82936c023297e5e86a2dd7ad449e44099be42"
+   },
+   "proband9/acc_lying_thigh.csv": {
+    "bytes": 1578200,
+    "sha256": "229dc74598067f0a261bd8827567baff417b8b533fb5e3b5eabbe843ce4c4f7b"
+   },
+   "proband9/acc_running_thigh.csv": {
+    "bytes": 2079836,
+    "sha256": "9479e6cd6c98a9e2f70a356f343e29acdd475125d8d9bb9ff734490afea330df"
+   },
+   "proband9/acc_sitting_thigh.csv": {
+    "bytes": 1651099,
+    "sha256": "dec36804a8a091de54c33caa766da39e921864e30eb6e827c55f4be95663011f"
+   },
+   "proband9/acc_standing_thigh.csv": {
+    "bytes": 1630171,
+    "sha256": "898316eb6f0eed8eb73ffd6fcbfc4d1e3c9658b5416eae1b6404908dc3eee133"
+   },
+   "proband9/acc_walking_thigh.csv": {
+    "bytes": 1584143,
+    "sha256": "b6d87acadc10eccc5d7ae30234f3a1fe2995b99760ec2465fef877393d0d29eb"
+   },
+   "proband9/gyr_climbingdown_thigh.csv": {
+    "bytes": 1285098,
+    "sha256": "1c11f7553f3eac1624fec213db0104a760a665f8824995515e7a42eb8d1c21a1"
+   },
+   "proband9/gyr_climbingup_thigh.csv": {
+    "bytes": 1421139,
+    "sha256": "8271a4b4a0ed4c1d83998809fb5e363ac343a1be6139a2d178b6c908f5ef25ef"
+   },
+   "proband9/gyr_lying_thigh.csv": {
+    "bytes": 1733337,
+    "sha256": "8d9c1e83b42c8d14c55ca94d36992af8339c0e36cc0d9afc695d1775ca2adae8"
+   },
+   "proband9/gyr_running_thigh.csv": {
+    "bytes": 2114972,
+    "sha256": "4bf3a92854c4d46f8b3f0652ae32842b2983ff0298227eb962d67d001738de74"
+   },
+   "proband9/gyr_sitting_thigh.csv": {
+    "bytes": 1756557,
+    "sha256": "04ce4df8dc4bafbdd495192515cbe6f678c891cf91e2f22400aea855a3abae1f"
+   },
+   "proband9/gyr_standing_thigh.csv": {
+    "bytes": 1744807,
+    "sha256": "06ec3e29e6063d6cc4ef46e6ff7f70bf92f124a00c0405e9b3606e495a9c804c"
+   },
+   "proband9/gyr_walking_thigh.csv": {
+    "bytes": 1618731,
+    "sha256": "7dae7960bdc76521852b638327d467a0d0526f8d0f78f58e3b81f661515cc055"
+   }
+  }
+ }
+}
