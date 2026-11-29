@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+type: software
+title: "StillAlive: on-device recognition of sitting from a phone in the trouser pocket, with pluggable health services"
+authors:
+  - alias: yusuaois
+repository-code: "https://github.com/yusuaois/StillAlive"
+license: MIT
+keywords:
+  - human activity recognition
+  - sedentary behaviour
+  - smartphone sensors
+  - edge machine learning
+  - just-in-time adaptive interventions
+  - Thompson sampling
+  - privacy-preserving aggregation
+  - Android
+references:
+  - type: data
+    title: "Human Activity Recognition Using Smartphones"
+    authors:
+      - family-names: Reyes-Ortiz
+        given-names: Jorge
+      - family-names: Anguita
+        given-names: Davide
+      - family-names: Ghio
+        given-names: Alessandro
+      - family-names: Oneto
+        given-names: Luca
+      - family-names: Parra
+        given-names: Xavier
+    year: 2013
+    publisher:
+      name: "UCI Machine Learning Repository"
+    doi: 10.24432/C54S4K
+    license: CC-BY-4.0
+  - type: conference-paper
+    title: "A Public Domain Dataset for Human Activity Recognition Using Smartphones"
+    authors:
+      - family-names: Anguita
+        given-names: Davide
+      - family-names: Ghio
+        given-names: Alessandro
+      - family-names: Oneto
+        given-names: Luca
+      - family-names: Parra
+        given-names: Xavier
+      - family-names: Reyes-Ortiz
+        given-names: Jorge L.
+    year: 2013
+    collection-title: "21st European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning (ESANN 2013)"
+    conference:
+      name: "ESANN 2013"
+      city: Bruges
+      country: BE
