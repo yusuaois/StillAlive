@@ -124,8 +124,10 @@ flowchart LR
   calibration ([`cross_dataset.md`](ml/reports/cross_dataset.md)).
 - **Not everyone is recognised well.** With v2, the worst person reaches 76.8 % on MotionSense and 80.5 % on
   RealWorld: steep sitting thigh angles, a phone lying across the thigh and lying with a raised thigh; label noise in
-  RealWorld also counts as error ([`cross_dataset.md`](ml/reports/cross_dataset.md)). A higher threshold and a calibration against the
-  person's own standing direction did better on these data but are exploratory, not changes to the app.
+  RealWorld also counts as error ([`cross_dataset.md`](ml/reports/cross_dataset.md)). Two exploratory ideas are not
+  changes to the app: a higher fixed threshold did better on these data, and a calibration against the person's own
+  standing direction had a higher mean but was not distinguishable from the calibrated recognizer (pooled +1.0 points
+  [−0.1, +3.3], 5 people better, 4 worse) and made some people worse.
 - **The off-body rule depends on the phone's sensor noise.** With the proximity reading unknown, it fired on the very
   quiet iPhone signal inside the pocket (MotionSense 95.9 % → 93.6 %) ([`cross_dataset.md`](ml/reports/cross_dataset.md)).
 - **Front trouser pocket.** The thigh-angle rule assumes the phone in a front trouser pocket; elsewhere the last

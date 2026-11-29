@@ -198,8 +198,11 @@ recordings were evaluated with a plan registered before any result
 - **Further observations (exploratory):** a motion model trained on UCI HAR alone is better on RealWorld than the
   shipped one (stairs recall +4.9 points), which may mean that the pocket windows of two people overfit the shipped
   motion model; with the proximity reading unknown, the off-body rule fires on the quiet iPhone signal
-  (MotionSense 95.9 % → 93.6 %), so it depends on the device's noise level. A higher threshold and the
-  reference-direction calibration did better on these data; they are hypotheses for future work, not app changes.
+  (MotionSense 95.9 % → 93.6 %), so it depends on the device's noise level. A higher fixed threshold did better on
+  these data. The reference-direction calibration had a higher mean but, compared with the calibrated recognizer that
+  uses the same calibration windows, it is not distinguishable (pooled +1.0 points [−0.1, +3.3], 5 people better,
+  4 worse, 30 equal, uncorrected p = 0.773) and made some people worse (MS19: 100.0 % → 92.6 %). Both are hypotheses
+  for future work, not app changes.
 
 ## Phone on the desk
 

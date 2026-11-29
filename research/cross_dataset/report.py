@@ -267,6 +267,18 @@ def key_numbers(d: Data) -> dict:
     }
 
 
+def refcal_largest_drop(d: Data) -> dict:
+    """The person whose posture accuracy falls most from calibrated v2 to the reference-direction variant."""
+    best = None
+    for ds in DATASETS:
+        diff = (d.person(ds, "ref_cal") - d.person(ds, "v2_cal")).dropna()
+        p = diff.idxmin()
+        if best is None or diff[p] < best["diff"]:
+            best = {"person": p, "diff": float(diff[p]), "v2_cal": float(d.person(ds, "v2_cal")[p]),
+                    "ref_cal": float(d.person(ds, "ref_cal")[p])}
+    return best
+
+
 def still_noise() -> dict:
     """Median gyroscope magnitude over scored sitting windows per dataset (the sensor's noise floor when still)."""
     from xds import data
@@ -382,11 +394,17 @@ def write(d: Data):
         f"points; Holm-corrected p {p_fmt(prim['MotionSense: v2_cal vs v2']['p_holm'])} and "
         f"{p_fmt(prim['RealWorld: v2_cal vs v2']['p_holm'])}). The interval of the MotionSense difference excludes 0, "
         "but intervals are not corrected for multiple comparisons, and the corrected test is not significant.")
-    add(f"- **Exploratory only** (no recommendation to change the app): a higher fixed threshold (0.70: "
-        f"{pct(d.s('MotionSense', 'v2_t0.70')['mean'])} on MotionSense, {pct(d.s('RealWorld', 'v2_t0.70')['mean'])} on "
-        f"RealWorld) and the reference-direction variant ({pct(d.s('MotionSense', 'ref_cal')['mean'])} / "
-        f"{pct(d.s('RealWorld', 'ref_cal')['mean'])}) were better on these data; both were chosen or examined on the "
-        "test data and need independent validation.")
+    rc = S["tests"]["exploratory"]["pooled: ref_cal vs v2_cal [posture_acc]"]
+    drop = refcal_largest_drop(d)
+    add(f"- **Exploratory only** (no recommendation to change the app): a higher fixed threshold did better on these data "
+        f"(0.70: {pct(d.s('MotionSense', 'v2_t0.70')['mean'])} on MotionSense, {pct(d.s('RealWorld', 'v2_t0.70')['mean'])} "
+        f"on RealWorld). The reference-direction variant ({pct(d.s('MotionSense', 'ref_cal')['mean'])} / "
+        f"{pct(d.s('RealWorld', 'ref_cal')['mean'])}) has a higher mean on these data, but compared with the calibrated "
+        f"recognizer, which uses the same calibration windows, it is not distinguishable (pooled "
+        f"{pts(rc['mean_diff'])} [{100 * rc['ci_low']:+.1f}, {100 * rc['ci_high']:+.1f}] points, {rc['n_better']} people "
+        f"better, {rc['n_worse']} worse, {rc['n_equal']} equal; uncorrected p {p_fmt(rc['p'])}) and makes some people "
+        f"worse (largest drop {drop['person']}: {pct(drop['v2_cal'])} → {pct(drop['ref_cal'])}). Both were examined on "
+        "the test data and need independent validation.")
     add(f"- **Own recordings** (leave one person out): v2 {' / '.join(own_cells(d, 'v2'))}, as in "
         "[`activity_v2.md`](activity_v2.md).")
     add("")
@@ -653,7 +671,8 @@ def write(d: Data):
     add("- **Uncorrected intervals.** Only the six pre-registered tests are corrected (Holm); the confidence intervals "
         "and all other comparisons are not.")
     add("- **Exploratory findings stay exploratory.** The higher thresholds and the reference-direction variant were "
-        "examined on the test data; they motivate future work, not a change of the app's defaults.")
+        "examined on the test data; the reference direction is not distinguishable from calibrated v2. They motivate "
+        "future work, not a change of the app's defaults.")
     add("- **Timing.** MotionSense has no timestamps and RealWorld only delivery times; both were treated as uniformly "
         "sampled (PLAN.md 2.1). MotionSense provides Core Motion's sensor-fused gravity and user acceleration, not the "
         "raw accelerometer that the app reads.")
@@ -739,6 +758,16 @@ def write_latex(d: Data, sb: pd.DataFrame) -> None:
     t = ex["pooled: ref_cal vs v2 [posture_acc]"]
     R["x.pool.ref.diff"], R["x.pool.ref.ci"] = tex_diff(t)
     R["x.pool.ref.p"] = tex_p(t["p"])
+    # the registered exploratory contrast: reference direction vs calibrated v2 (same calibration windows)
+    for key, name in (("pool", "pooled"), ("ms", "MotionSense"), ("rw", "RealWorld")):
+        t = ex[f"{name}: ref_cal vs v2_cal [posture_acc]"]
+        R[f"x.{key}.refcal.diff"], R[f"x.{key}.refcal.ci"] = tex_diff(t)
+        R[f"x.{key}.refcal.p"] = tex_p(t["p"])
+        R[f"x.{key}.refcal.bwe"] = f"{t['n_better']}/{t['n_worse']}/{t['n_equal']}"
+        R[f"x.{key}.refcal.better"], R[f"x.{key}.refcal.worse"] = str(t["n_better"]), str(t["n_worse"])
+    drop = refcal_largest_drop(d)
+    R["x.refcal.drop.person"] = drop["person"]
+    R["x.refcal.drop.cal"], R["x.refcal.drop.ref"] = tex_pct(drop["v2_cal"]) + "\\,\\%", tex_pct(drop["ref_cal"]) + "\\,\\%"
     k = key_numbers(d)
     R["mx.direct.diag.ms"], R["mx.direct.diag.rw"] = (tex_pct(v) + "\\,\\%" for v in k["diag"]["direct"])
     R["mx.two.diag.ms"], R["mx.two.diag.rw"] = (tex_pct(v) + "\\,\\%" for v in k["diag"]["two_stage"])

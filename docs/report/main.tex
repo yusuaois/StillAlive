@@ -337,9 +337,16 @@ as standing. \emph{Label noise:} \R{f.still.person}'s climbing-up recording cont
 \R{f.run.still} of \R{f.run.err} errors in RealWorld running recordings lie in still pauses. These windows remain
 errors in every score. The other stairs errors (RW01) are slow climbing that the motion model took for stillness.
 
-\paragraph{Exploratory findings.} The reference-direction variant reached \R{ms.ref_cal.pa} and \R{rw.ref_cal.pa}
-(pooled \R{x.pool.ref.diff} \R{x.pool.ref.ci} points over v2, uncorrected $p = \R{x.pool.ref.p}$). It repaired RW15
-(\R{f.RW15.ref_cal}), MS04 (\R{f.MS04.ref_cal}) and MS07 (\R{f.MS07.ref_cal}), but not MS18 or RW10. The motion
+\paragraph{Exploratory findings.} The reference-direction variant reached \R{ms.ref_cal.pa} and \R{rw.ref_cal.pa}.
+It uses the same calibration windows as the calibrated recognizer, so the registered contrast is against calibrated
+v2: pooled over both datasets the difference was \R{x.pool.refcal.diff} \R{x.pool.refcal.ci} points
+(\R{x.pool.refcal.better} people better, \R{x.pool.refcal.worse} worse, the others equal; uncorrected
+$p = \R{x.pool.refcal.p}$). Its mean was higher on these data, but it is not distinguishable from calibrated v2, and it
+made some people worse, most \R{x.refcal.drop.person} (\R{x.refcal.drop.cal} with calibration,
+\R{x.refcal.drop.ref} with the reference direction). Against uncalibrated v2, a contrast that includes the gain from
+calibration itself, the difference was \R{x.pool.ref.diff} \R{x.pool.ref.ci} points (uncorrected
+$p = \R{x.pool.ref.p}$). It repaired RW15 (\R{f.RW15.ref_cal}), MS04 (\R{f.MS04.ref_cal}) and MS07
+(\R{f.MS07.ref_cal}), but not MS18 or RW10. The motion
 model trained on UCI HAR alone was better on RealWorld than the shipped one, which adds the two own participants:
 posture accuracy \R{x.rw.uci.pa} \R{x.rw.uci.pa.ci} and stairs recall \R{x.rw.uci.stairs} \R{x.rw.uci.stairs.ci} points
 (\R{x.rw.uci.stairs.bw} people better/worse, uncorrected $p = \R{x.rw.uci.stairs.p}$).
@@ -360,8 +367,9 @@ The errors are not spread evenly. Most people are close to 100\,\%, while the wo
 \R{ms.v2.worst} on MotionSense and \R{rw.v2.worst} on RealWorld, for reasons that a single
 fixed boundary cannot cover: a person's sitting angle varies between sessions, phones can lie across the thigh, and
 lying is not always flat. Calibration helps only when the boundary is the problem and the posture does not change
-after calibrating. The higher thresholds and the reference-direction variant looked better on these data, but they
-were examined on the test data and are therefore treated as hypotheses for future work, not as changes to the app.
+after calibrating. A higher fixed threshold did better on these data; the reference-direction variant had a higher
+mean but was not distinguishable from calibrated v2 and made some people worse. Both were examined on the test data
+and are therefore treated as hypotheses for future work, not as changes to the app.
 The better stairs recall of the UCI-only motion model suggests that adding the pocket windows of only two people may
 overfit the shipped motion model to them. The off-body rule depends on the noise level of the device's sensors and
 would need a per-device floor before it can be relied on without a proximity reading.
