@@ -199,4 +199,11 @@ is about 0.35 standing, sitting and walking).
 
 ## Deviations
 
-None so far.
+- 2026-11-30, added after the results were seen: a descriptive check of the failure analysis that counts v2 errors in
+  walking, stairs and running recordings lying in blocks of at least 10 consecutive non-active windows with a median
+  gyroscope magnitude below 0.5 rad/s (stretches without movement inside a recording labelled as moving). Reason: one
+  person's stairs errors formed a single block of 301 still windows. It changes no metric, test or scored window; it
+  is reported as post-hoc.
+- 2026-11-30, terminology only: the classifiers trained on the target dataset (`in_lr`, `in_gb`), called "upper
+  reference" above, are called "in-dataset references" in the reports, because the boosting model was not an upper
+  bound on RealWorld. No analysis changed; `v2` vs `in_gb` remains the pre-registered third comparison.
