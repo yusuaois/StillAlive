@@ -1,0 +1,393 @@
+\documentclass[10pt,a4paper]{article}
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\usepackage[style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,giveninits=true,doi=true,url=false,isbn=false]{biblatex}
+\usepackage[hidelinks]{hyperref}
+\addbibresource{refs.bib}
+\graphicspath{{../../ml/reports/}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\hypersetup{pdftitle={Sitting or standing from a phone in the trouser pocket},pdfauthor={yusuaois},pdfsubject={Cross-dataset validation of a two-stage posture recognizer}}
+
+% Every result below comes from research/cross_dataset/results/ through generated/numbers.tex.
+\input{generated/numbers.tex}
+\newcommand{\R}[1]{\ifcsname r@#1\endcsname\csname r@#1\endcsname\else\PackageError{results}{Unknown result #1}{}\fi}
+\newcommand{\incl}{\ensuremath{c_\text{long}}}
+\makeatletter\let\tabinput\@@input\makeatother % primitive \input: expandable inside a tabular
+
+\title{Sitting or Standing from a Phone in the Trouser Pocket:\\a Two-Stage Recognizer and its Cross-Dataset Validation}
+\author{yusuaois\\\small\url{https://github.com/yusuaois/StillAlive}}
+\date{Technical report, November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Thigh-worn monitors measure sitting well, but most people carry only a phone, often in a front trouser
+pocket. The Android app StillAlive recognises posture from such a phone with a two-stage recognizer: an
+orientation-free motion model separates walking, stairs and stillness, and still windows are split into sitting and
+standing by the inclination of the phone's long axis, which follows the thigh. Separating sitting from standing by
+thigh inclination is an established principle; this report evaluates the two-stage recognizer on a pocket phone across
+people, phones and datasets. Following a pre-registered plan, the shipped recognizer was applied without adaptation to
+two public datasets (MotionSense: \R{ms.people} people, iPhone; RealWorld, thigh position: \R{rw.people} people,
+Galaxy~S4) and to two own recordings. Posture accuracy (sedentary, standing, active) was \R{ms.v2.pa} on MotionSense
+and \R{rw.v2.pa} on RealWorld, against \R{ms.v1.pa} and \R{rw.v1.pa} for the app's earlier waist-trained model.
+Classifiers trained within each dataset were more accurate (boosting by \R{x.ms.gb.gap} points on MotionSense, not
+significant after correction; logistic regression \R{rw.in_lr.pa} on RealWorld). Trained on another dataset, however,
+the same direct classifier fell to \R{mx.direct.offmin}--\R{mx.direct.offmax}, whereas the two-stage design stayed at
+\R{mx.two.offmin}--\R{mx.two.offmax} in every cross-dataset combination. A short personal calibration changed accuracy
+by \R{t.ms.v2_cal-v2.diff} and \R{t.rw.v2_cal-v2.diff} points (not significant after correction). The remaining
+errors come from steep sitting thigh angles, a phone lying across the thigh, lying with a raised thigh, and label noise.
+\end{abstract}
+
+\section{Introduction}
+
+Long uninterrupted sitting is a common target of health interventions, and its measurement is well established with
+thigh-worn accelerometers: the activPAL classifies sitting, standing and stepping from the position of the thigh and
+agrees closely with video and direct observation \cite{grant2006validation,kozeykeadle2011validation,lyden2012validity,edwardson2017considerations}.
+Such monitors are research instruments. A phone, in contrast, is carried by most people all day, often in a front
+trouser pocket, where its long axis lies roughly along the thigh. Yet Android's activity-recognition interface reports
+standing, sitting and lying as one class, \enquote{still} \cite{garval2026placement}.
+
+StillAlive is an open-source Android app that recognises posture on the device and runs services on top of it, such as
+a sedentary reminder. Its recognizer v2 uses the pocket geometry directly: a motion model that does not depend on the
+phone's orientation decides between walking, stairs and stillness, and a still window counts as sitting when the long
+axis is far from vertical. An optional two-minute calibration replaces the fixed boundary with a personal one. The
+earlier evaluation of v2 covered only the two people who recorded data for the project, which shows the size of the
+effect but not whether it holds for other people, phones and recording set-ups.
+
+This report answers four questions with a plan that was registered in the repository before any result on external
+data was computed: (1) does v2 work zero-shot on people, phones and datasets it has never seen; (2) does the personal
+calibration help, and for whom; (3) how far is v2 from the app's earlier model v1 and from classifiers trained on the
+target dataset itself; (4) which design transfers across datasets, a direct classifier on orientation-dependent
+features or the two-stage design. The physical cue is not new: thigh-inclination rules are the basis of thigh-worn
+monitors and of the Acti4 method \cite{skotte2014detection}, a pocket-worn device uses thigh inclination to separate
+sitting from upright postures \cite{gill2018validation}, and pocket-phone studies describe the phone's orientation as
+the feature that separates sitting from standing \cite{kwapisz2011activity,huang2020augmented}. The contribution here is
+an interpretable two-stage recognizer for a phone in the trouser pocket, with optional personal calibration, and its
+person-disjoint validation across two public datasets and the own recordings, including an analysis of its failures.
+
+\section{Related work}
+
+\paragraph{Thigh inclination.} The activPAL has been validated against video for posture and motion in everyday
+activities \cite{grant2006validation} and against direct observation for sedentary time and breaks from sitting
+\cite{kozeykeadle2011validation,lyden2012validity}; in the latter studies a waist-worn activity monitor did not detect
+the changes in sitting that the thigh-worn monitor detected. Methods papers describe how to use it in field research
+\cite{edwardson2017considerations}. Acti4 classifies activity types from thresholds on the inclination and the
+movement of a thigh-worn accelerometer \cite{skotte2014detection}; its free-living validity is lower in complex working
+postures \cite{stemland2015validity}. SitFIT is a dedicated accelerometer worn in the front trouser pocket that tracks
+thigh inclination and was validated against the activPAL \cite{gill2018validation}. HARTH provides free-living
+recordings of a thigh-mounted accelerometer with sitting, standing and stair labels \cite{logacjov2021harth}.
+
+\paragraph{Phones in the pocket.} Early phone-based activity recognition used a phone in the front trouser pocket
+and noted that sitting and standing differ in the orientation of the phone relative to gravity
+\cite{kwapisz2011activity}. Later work studied varying pocket positions and orientations and added orientation-insensitive
+features such as the acceleration magnitude \cite{sun2010activity,miao2015identifying}, transformations that remove
+the sensor orientation \cite{yurtman2017activity}, and the fusion of motion sensors across body positions, where the
+gravity component carried the sit/stand information \cite{shoaib2014fusion}. A study with phones in the front pocket
+states the geometry explicitly: the phone is vertical when standing and close to horizontal when sitting
+\cite{huang2020augmented}. Separating rest from activity before reading posture from orientation is also an
+established structure for a single body-worn accelerometer \cite{karantonis2006implementation}.
+
+\paragraph{Generalisation.} Activity recognition degrades across devices \cite{stisen2015smart} and across wearing
+positions, and unsupervised domain adaptation does not solve this in general \cite{chang2020systematic}. A recent
+benchmark standardises several smartphone datasets, including MotionSense and the RealWorld thigh position, and
+reports a clear drop when a model is tested on a dataset it was not trained on \cite{napoli2024benchmark}; its standard
+views remove gravity, so the inclination cue is not available there. Personal models outperform impersonal ones with
+little personal data \cite{lockhart2014benefits}. Evaluations that mix a person's windows between training and test,
+or overlapping windows, overestimate accuracy \cite{dehghani2019quantitative,tello2024toogood,gholamiangonabadi2020deep};
+all splits below are by person.
+
+\section{Data}
+
+\begin{table}[t]
+\centering\small
+\caption{Datasets. Scored windows exclude the edges of each recording and the calibration windows.}
+\label{tab:data}
+\begin{tabular}{@{}lrllr@{}}
+\toprule
+Dataset & People & Phone & Placement & Scored windows \\
+\midrule
+MotionSense \cite{malekzadeh2019mobile} & \R{ms.people} & iPhone 6s & front trouser pocket & \R{ms.windows} \\
+RealWorld, thigh \cite{sztyler2016onbody} & \R{rw.people} & Galaxy S4 & trouser pocket & \R{rw.windows} \\
+Own recordings & 2 & OnePlus 15, Xiaomi & front trouser pocket & \R{own.windows} \\
+UCI HAR \cite{anguita2013public} (training only) & 30 & Galaxy S II & waist & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:data} lists the data. MotionSense contains six activities in 15 scripted trials per person
+\cite{malekzadeh2019mobile}; RealWorld records eight activities for about ten minutes each at seven body positions, of
+which the thigh is used \cite{sztyler2016onbody}. The activities used are sitting, standing, lying (RealWorld and own),
+walking, stairs up and stairs down; jogging (MotionSense) and running (RealWorld) are outside the app's classes and
+enter only a robustness measure. The own recordings are one guided pocket protocol each of two people, the author
+and a volunteer. UCI HAR \cite{anguita2013public} serves only to train the models, as in the app.
+
+Three preprocessing steps were fixed from inspecting the signals, before any recognizer output was computed.
+(i) MotionSense provides Core Motion's gravity and user acceleration in units of $g$ with gravity pointing toward the
+earth; the Android convention is $a = -9.80665\,(g + u)$\,m/s$^2$. It has no timestamps and is taken as uniformly
+sampled at 50\,Hz. (ii) RealWorld timestamps are delivery times: silences of up to 1.7\,s are followed by bursts at
+1\,ms spacing, while every file holds 49.95 samples per second. Sample times are therefore spread evenly between the
+first and last timestamp, accelerometer and gyroscope parts are paired by time overlap, and both are interpolated
+onto a 20\,ms grid. (iii) Each recording contains handling and transitions at its edges, so only windows at least 2\,s
+(MotionSense) or 45\,s and 30\,s (RealWorld, start and end) away from the edges are scored; the recognizer still runs
+over the whole recording. Windows are 128 samples (2.56\,s) with 50\,\% overlap, as in the app. MotionSense is
+licensed under MIT (repository) and the Open Database License (Kaggle mirror); the RealWorld page states no licence
+and asks for citation. Raw data are not redistributed; only per-person aggregates are published.
+
+\section{Method}
+
+\paragraph{Features.} Feature specification v2 consists of 17 acceleration features that do not change when the phone
+is turned (statistics of the acceleration magnitude and of its jerk, the spectrum of the magnitude, the mean-crossing
+rate), four statistics of the gyroscope magnitude, and two geometry features. With $\bar a$ the mean acceleration of a
+window in the device frame, the inclination of the long axis is
+\begin{equation}
+  \incl = |\bar a_y| \,/\, \lVert \bar a \rVert,
+\end{equation}
+the cosine of the angle between the long axis and the vertical: about 1 for a vertical thigh, about 0 for a
+horizontal one, independent of whether the phone is top up or top down.
+
+\paragraph{Two stages.} A z-scored multinomial logistic regression over the \R{v2.nfeat} orientation-free features
+classifies each window as walking, stairs up, stairs down or still. The shipped model was trained on \R{v2.uciwin} UCI
+HAR windows and \R{v2.ownwin} pocket and hand windows of the two own participants ($C = \R{v2.C}$, chosen by grouped
+cross-validation). For still windows in the pocket,
+\begin{equation}
+  P(\text{sitting}) = \sigma\bigl(25\,(\theta - \incl)\bigr), \qquad \theta = 0.5 \;(60^\circ \text{ from vertical}),
+\end{equation}
+and the six-class vector (walking, up, down, still$\cdot P$, still$\cdot(1-P)$, lying\,=\,0) passes through a causal
+HMM smoother with hysteresis. Outside the pocket, detected by the proximity sensor, the last pocket posture is held,
+and a phone lying still on a surface (one axis vertical, gyroscope at its noise floor) is treated as off the body.
+
+\paragraph{Calibration.} The user stands for 30\,s, sits for 30\,s and walks for 40\,s with the phone in the pocket.
+The personal threshold is $\theta_p = \operatorname{clip}\bigl((\tilde c_\text{stand} + \tilde c_\text{sit})/2,\;0.2,\;0.8\bigr)$
+with $\tilde c$ the median of \incl\ over the step; calibration fails, and $\theta = 0.5$ is kept, with fewer than
+eight windows per step, a separation below 0.3, or less than 60\,\% of the walk recognised as walking.
+
+\paragraph{Baseline v1.} The app's earlier model is a logistic regression over 45 features, including the per-axis
+direction of gravity, trained on UCI HAR (phone at the waist) for six classes, with the same smoother.
+
+\paragraph{Exploratory: reference direction.} When the long axis does not follow the thigh, \incl\ cannot separate
+the postures. A variant, registered as exploratory, replaces the device's long axis by the person's own standing
+direction $r$, the normalised mean gravity direction $u$ of the standing calibration windows:
+\begin{equation}
+  c_\text{ref} = |u \cdot r|,
+\end{equation}
+with the threshold from the same calibration rule. It is not part of the primary tests and not part of the app.
+
+\section{Experiments}
+
+\paragraph{Pre-registration.} The plan (\texttt{research/cross\_dataset/PLAN.md}) fixed data handling, methods,
+metrics, tests and sensitivity analyses and was committed before any recognizer output on the external data existed.
+Two later changes are recorded in it: a descriptive check added after the results were seen, and a change of terms.
+
+\paragraph{Protocols.} \emph{Zero-shot:} the shipped v1 and v2 run unchanged over every recording, reset at its start.
+The external datasets have no proximity sensor; the phone is known to be in a pocket, the recognizer's design
+condition, so the proximity reading is set to \enquote{near}. For the own recordings, the shipped v2 would have seen the
+test person; v2 there uses the leave-one-person-out models of the original evaluation. \emph{Calibration:} the
+windows of the calibration rule come from separate short trials in MotionSense (the phone was put into the pocket
+again in between) but from the same recordings as the test windows in RealWorld. They are excluded from the scored
+windows of every method. \emph{In-dataset references:} within each external dataset, leave one person out, a logistic
+regression on the 45 v1 features (C by nested grouped cross-validation) and a histogram gradient-boosting classifier
+on 47 features, both followed by the smoother. \emph{Cross-dataset matrix:} a direct classifier (the logistic
+regression recipe) and the two-stage design (the v2 motion-model recipe with $\theta = 0.5$) are trained on UCI HAR,
+MotionSense, RealWorld, the own recordings, or all other datasets, and tested on MotionSense, RealWorld and the own
+recordings; a training set equal to the test set means leave one person out.
+
+\paragraph{Metrics and statistics.} Per person: posture accuracy over sedentary, standing and active (an unknown
+posture counts as wrong), balanced posture accuracy, sitting and standing F1, standing, sitting, walking and stairs
+recall. Means over people carry 95\,\% BCa bootstrap intervals (10\,000 resamples of people). Methods are compared
+per person with the two-sided Wilcoxon signed-rank test \cite{demsar2006statistical}, zero differences split. The
+primary family comprises six tests of posture accuracy, Holm-corrected: for each external dataset v2 vs v1, calibrated
+vs uncalibrated v2, and v2 vs in-dataset boosting. Confidence intervals and all other comparisons are not corrected
+for multiple comparisons and are labelled exploratory. The own recordings are reported per person.
+
+\section{Results}
+
+\begin{table}[t]
+\centering\small
+\caption{Posture accuracy (\%): mean over people with 95\,\% interval, worst person, share of people at $\geq$95\,\%.
+P1/P2: own recordings, leave one person out. $^\dagger$\,Exploratory.}
+\label{tab:posture}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc ccc cc@{}}
+\toprule
+ & \multicolumn{3}{c}{MotionSense (\R{ms.people})} & \multicolumn{3}{c}{RealWorld (\R{rw.people})} & \multicolumn{2}{c}{Own} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}
+Method & mean [95\,\% CI] & worst & $\geq$95 & mean [95\,\% CI] & worst & $\geq$95 & P1 & P2 \\
+\midrule
+\tabinput generated/tab_posture.tex
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Pre-registered comparisons of posture accuracy (percentage points; better/worse/equal = people).
+Intervals are not corrected for multiple comparisons; $p_\text{Holm}$ is corrected over the six tests.}
+\label{tab:tests}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Dataset & Comparison & difference [95\,\% CI] & b/w/e & $p$ & $p_\text{Holm}$ & $r$ \\
+\midrule
+\tabinput generated/tab_tests.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Zero-shot and calibration.} Without any adaptation, v2 reached \R{ms.v2.pa} \R{ms.v2.ci} on MotionSense and
+\R{rw.v2.pa} \R{rw.v2.ci} on RealWorld (Table~\ref{tab:posture}); \R{ms.v2.share} and \R{rw.v2.share} of the people
+were at 95\,\% or more. Model v1 reached \R{ms.v1.pa} and \R{rw.v1.pa}: it recognised almost no standing in the pocket
+(standing recall \R{ms.v1.stand_recall} and \R{rw.v1.stand_recall}, against \R{ms.v2.stand_recall} and
+\R{rw.v2.stand_recall} for v2). The improvement over v1 is significant on both datasets after correction
+(Table~\ref{tab:tests}). Walking was recognised as active in \R{ms.v2.walk_recall} and \R{rw.v2.walk_recall} of the
+windows, stairs in \R{ms.v2.stairs_recall} and \R{rw.v2.stairs_recall}. Calibration succeeded for
+\R{cal.ms.ok} and \R{cal.rw.ok} people (personal thresholds \R{cal.ms.thr} and \R{cal.rw.thr}) and changed posture
+accuracy by \R{t.ms.v2_cal-v2.diff} \R{t.ms.v2_cal-v2.ci} and \R{t.rw.v2_cal-v2.diff} points. On MotionSense the interval
+excludes zero, but the corrected test is not significant ($p_\text{Holm} = \R{t.ms.v2_cal-v2.holm}$); the gain comes
+from few people: \R{cal.ms.changed} of \R{ms.people} changed by more than one point, all for the better, most
+\R{cal.ms.best}. The own recordings reproduce the earlier evaluation (v2 \R{p1.v2.pa} and \R{p2.v2.pa}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{cross_dataset_per_person.png}
+\caption{Posture accuracy per person; lines connect the same person, black bars show the mean with 95\,\% interval.}
+\label{fig:perperson}
+\end{figure}
+
+\paragraph{In-dataset references.} Classifiers trained on the other people of the same dataset were more accurate than
+the zero-shot v2. On MotionSense, boosting was \R{x.ms.gb.gap} \R{x.ms.gb.gapci} points higher, better for
+\R{x.ms.gb.better} of \R{ms.people} people; uncorrected $p = \R{t.ms.v2-in_gb.p}$, Holm-corrected $p = \R{t.ms.v2-in_gb.holm}$,
+so the difference is not significant after correction. On RealWorld, the in-dataset logistic regression reached
+\R{rw.in_lr.pa}, \R{x.rw.lr.gap} \R{x.rw.lr.gapci} points above v2 (exploratory, uncorrected $p = \R{x.rw.lr.p}$),
+while boosting reached only \R{rw.in_gb.pa}; the in-dataset classifiers are therefore references, not upper bounds.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{cross_dataset_matrix.png}
+\caption{Mean posture accuracy when training on one dataset and testing on another (own: mean of P1 and P2).}
+\label{fig:matrix}
+\end{figure}
+
+\paragraph{Across datasets.} Figure~\ref{fig:matrix} contrasts the designs. Within MotionSense and RealWorld the
+direct classifier is the most accurate (\R{mx.direct.diag.ms} and \R{mx.direct.diag.rw}); trained on another dataset
+it falls to \R{mx.direct.offmin}--\R{mx.direct.offmax}, and pooling all other datasets does not help
+(\R{mx.direct.others.MotionSense} on MotionSense). The two-stage design is slightly lower within a dataset
+(\R{mx.two.diag.ms} and \R{mx.two.diag.rw}) but stays at \R{mx.two.offmin}--\R{mx.two.offmax} in every cross-dataset
+combination, whichever dataset its motion model was trained on.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+\includegraphics[width=\linewidth]{cross_dataset_thresholds.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
+\includegraphics[width=\linewidth]{cross_dataset_thigh_angle.png}
+\end{minipage}
+\caption{Left: posture accuracy of v2 for fixed thresholds (exploratory). Right: median \incl\ per person while
+sitting and standing; the dashed lines mark the default threshold.}
+\label{fig:threshold}
+\end{figure}
+
+\paragraph{Sensitivity.} The fixed threshold matters more on MotionSense than elsewhere (Figure~\ref{fig:threshold}):
+at 0.70 it reached \R{ms.v2_t0.70.pa}, on RealWorld \R{rw.v2_t0.70.pa}. Each MotionSense person was perfectly
+separable by some personal threshold on the window level (worst person \R{or.ms.bestmin} balanced sit/stand accuracy),
+but this optimum contained 0.5 for only \R{or.ms.c05} people (RealWorld \R{or.rw.c05}); it contained the calibrated
+threshold for \R{or.ms.ccal} and \R{or.rw.ccal}. These analyses use the test labels and are exploratory. Without the
+smoother (\R{ms.v2_no_smoother.pa}, \R{rw.v2_no_smoother.pa}) or the gyroscope (\R{ms.v2_acc_only.pa},
+\R{rw.v2_acc_only.pa}) results barely changed. With the proximity reading set to unknown, MotionSense fell to
+\R{ms.v2_prox_unknown.pa} while RealWorld stayed at \R{rw.v2_prox_unknown.pa}: the iPhone's processed gyroscope signal is
+very quiet when still (median \R{noise.ms}\,rad/s while sitting, RealWorld \R{noise.rw}\,rad/s), so the noise-floor
+test of the off-body rule fired inside the pocket.
+
+\begin{table}[t]
+\centering\small
+\caption{People with v2 posture accuracy below 90\,\%; accuracies in \%. \incl: median while standing and sitting; trousers
+from the RealWorld thigh photos (none for MotionSense); main error class with window count.}
+\label{tab:failures}
+\begin{tabular}{@{}lccccccl@{}}
+\toprule
+Person & v2 & + calibration & reference$^\dagger$ & \incl\ stand & \incl\ sit & trousers & main errors \\
+\midrule
+\tabinput generated/tab_failures.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Failures.} Table~\ref{tab:failures} shows four kinds. \emph{Steep sitting angle:} four MotionSense people
+sat with the long axis close to the threshold or above it (\incl\ up to \R{f.MS18.sit}). Calibration repaired MS08
+but not MS18 and MS04, whose sitting angle in the calibration trial (\R{f.MS18.calsit} and \R{f.MS04.calsit}) differed
+from that in the scored trials (\R{f.MS18.sit} and \R{f.MS04.sit}). \emph{Phone across the thigh:} for RW15 the long
+axis does not follow the thigh (\incl\ \R{f.RW15.stand} standing, \R{f.RW15.sit} sitting); calibration fails, and
+standing is read as sitting. \emph{Lying with a raised thigh angle:} RW10's lying windows (\R{f.RW10.lying}) were read
+as standing. \emph{Label noise:} \R{f.still.person}'s climbing-up recording contains a still stretch of
+\R{f.still.min}\,min with the thigh near horizontal (median \incl\ \R{f.still.incl}), i.e.\ the person sat, and
+\R{f.run.still} of \R{f.run.err} errors in RealWorld running recordings lie in still pauses. These windows remain
+errors in every score. The other stairs errors (RW01) are slow climbing that the motion model took for stillness.
+
+\paragraph{Exploratory findings.} The reference-direction variant reached \R{ms.ref_cal.pa} and \R{rw.ref_cal.pa}
+(pooled \R{x.pool.ref.diff} \R{x.pool.ref.ci} points over v2, uncorrected $p = \R{x.pool.ref.p}$). It repaired RW15
+(\R{f.RW15.ref_cal}), MS04 (\R{f.MS04.ref_cal}) and MS07 (\R{f.MS07.ref_cal}), but not MS18 or RW10. The motion
+model trained on UCI HAR alone was better on RealWorld than the shipped one, which adds the two own participants:
+posture accuracy \R{x.rw.uci.pa} \R{x.rw.uci.pa.ci} and stairs recall \R{x.rw.uci.stairs} \R{x.rw.uci.stairs.ci} points
+(\R{x.rw.uci.stairs.bw} people better/worse, uncorrected $p = \R{x.rw.uci.stairs.p}$).
+
+\section{Discussion and limitations}
+
+The inclination of the long axis transfers across people, phones and datasets far better than learned
+orientation-dependent features: a direct classifier is the most accurate inside the dataset it was trained on and
+the least reliable outside it, while the two-stage design gives up a few points inside a dataset for stable accuracy
+across all of them. This matches reports that models trained on one smartphone dataset degrade on others
+\cite{napoli2024benchmark,stisen2015smart}, and it is the property a deployed app needs, because its users' phones and
+trousers are not in any training set. The gaps to the in-dataset references are present but small on average:
+boosting was ahead for \R{x.ms.gb.better} of \R{ms.people} MotionSense people, by \R{x.ms.gb.gap} \R{x.ms.gb.gapci}
+points, which is not significant after correction; on RealWorld an in-dataset logistic regression was \R{x.rw.lr.gap}
+points ahead in an exploratory comparison.
+
+The errors are not spread evenly. Most people are close to 100\,\%, while the worst person reaches
+\R{ms.v2.worst} on MotionSense and \R{rw.v2.worst} on RealWorld, for reasons that a single
+fixed boundary cannot cover: a person's sitting angle varies between sessions, phones can lie across the thigh, and
+lying is not always flat. Calibration helps only when the boundary is the problem and the posture does not change
+after calibrating. The higher thresholds and the reference-direction variant looked better on these data, but they
+were examined on the test data and are therefore treated as hypotheses for future work, not as changes to the app.
+The better stairs recall of the UCI-only motion model suggests that adding the pocket windows of only two people may
+overfit the shipped motion model to them. The off-body rule depends on the noise level of the device's sensors and
+would need a per-device floor before it can be relied on without a proximity reading.
+
+\paragraph{Limitations.} Both public datasets were recorded by script, with one activity per recording and no
+transitions inside the scored windows, and so were the own recordings; free-living data such as HARTH
+\cite{logacjov2021harth} were not used. The own data cover two people with one pocket recording each; together with
+the public data the study covers \R{people.total} people, all scripted. In RealWorld the calibration windows come from the same
+recordings as the test windows, which favours calibration there. RealWorld contains label noise (still stretches in
+moving recordings). MotionSense has no timestamps and RealWorld only delivery times; both were treated as uniformly
+sampled, and MotionSense provides Core Motion's processed signals instead of the raw accelerometer. Without a proximity
+sensor in the public data, the detection of the phone leaving the pocket was not tested. Confidence intervals are not
+corrected for multiple comparisons. Future work: free-living validation, an independent test of a higher threshold
+and of the reference direction with re-calibration after the phone is put back, and per-device noise floors.
+
+\section{Reproducibility}
+
+Code, plan and results are in the repository under \texttt{research/cross\_dataset/}. \texttt{download.py} fetches
+MotionSense at a fixed commit and the official RealWorld archive and checks every extracted file against SHA-256
+checksums in \texttt{manifest.json}; \texttt{run.py} runs all experiments (about \R{runtime.min} minutes on 32 cores) and writes
+per-person results and summaries; \texttt{report.py} writes \texttt{ml/reports/cross\_dataset.md}, the figures and the
+numbers and tables of this report, so that every number here comes from the results files. Features, models, smoother
+and recognizer are imported unchanged from the app's Python reference, which golden-vector tests keep identical to
+the Kotlin implementation on the phone; the app's model files are only read, and their checksums are recorded with
+the results. The own recordings are personal data and are not published; their per-person results are.
+
+\printbibliography
+
+\end{document}
