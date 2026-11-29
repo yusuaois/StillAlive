@@ -37,3 +37,9 @@ tools/demo/.state/
 # Local editor settings and notebooks outside the repository
 .vscode/
 notebook/
+
+# External public datasets for research (downloaded by scripts, not redistributed)
+data/external/
+
+# Local outputs of the cross-dataset study (caches, comparison models, literature notes)
+research/cross_dataset/out/
